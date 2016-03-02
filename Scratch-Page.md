@@ -1,13 +1,19 @@
 Policies are the foundation of the new Authorization Service. A policy defines a set of permissions for one or more resources. The policies can then be combined into roles that can be assigned to users.
 
 
-# Creating Policies
+## Creating Policies
 
+Upon creation, a policy is assigned a GUID.
 
 **REQUEST**
 
      POST $API_BASE/authorization/v1.0/policies
 
+
+---
+**PARAMETERS**
+
+Include the following parameters as `application/x-www-form-urlencoded` form data:
 
 | Field  | Description | Allowed Values | Required ? |
 | ------ | ----------- | -------------- | :--------: |
@@ -16,10 +22,25 @@ Policies are the foundation of the new Authorization Service. A policy defines a
 | `resources` | list of entities being accessed  | String (max 64 characters per resource) | yes |
 | `access` | user's access to resource | `allow` or `deny` | yes |
 | `perms` | permitted operations on resource | any combination of `create`, `read`, `write`, `delete` | yes |
+  
+---
+**SUCCESS RESPONSE**
 
+HTTP Response: `201 Created`
 
+    {
+        "data": {
+            "id": "[Policy GUID]",
+            "url": "http://authorization/policies/[Policy GUID]"
+        },
+        "meta":{
+            "status": "success"
+        }
+    }
 
-POST $API_BASE/authorization/v1.0/policies
+---
+**EXAMPLES**  
+
 
 // Policy #1
 Body:
@@ -31,9 +52,8 @@ Body:
     "perms": ["read","write","delete"]
 }
 
-Response: 201
 
-{
-    "id": "59e6b527-6371-4b19-b373-cda0ba523b7e",
-    "url": "http://authorization/policies/59e6b527-6371-4b19-b373-cda0ba523b7e"
-}
+
+
+## Reading Policies
+
