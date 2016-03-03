@@ -1,13 +1,13 @@
-Policies are the foundation of the new Authorization Service. A policy defines a set of permissions for one or more resources associated with a specific service. The policies can then be combined into roles that can be assigned to users.
+Context Roles are collections of one or more policies that can be assigned to users for specific resources. An individual user can be assigned multiple roles with each role assignment defining policies for a different set of resources.
 
 
-## Creating a Policy
+## Creating a Context Role
 
-When a policy is created, the endpoint returns a GUID used to identify that policy in future calls.
+When a role is created, the endpoint returns a GUID used to identify that role in future calls.
 
 **REQUEST:**
 
-     POST $API_BASE/authorization/v1.0/policies
+     POST $API_BASE/authorization/v1.0/roles
 
 ---
 **PARAMETERS:**
@@ -16,39 +16,17 @@ Include the following parameters as `application/x-www-form-urlencoded` form dat
 
 | Field  | Description | Allowed Values | Required ? |
 | ------ | ----------- | -------------- | :--------: |
-| `description` | description of policy | String (max 64 characters) | no |
-| `service` | service associated with resources | String (max 64 characters) | yes |
-| `resources` | list of entities being accessed  | Array of String (max 64 characters per resource) | yes |
-| `access` | user's access to resource | `allow` or `deny` | yes |
-| `perms` | permitted operations on resource | Array of any combination of `create`, `read`, `write`, or `delete` | yes |
+| `role_description` | description of role | String (max 64 characters) | no |
+| `policies` | list of policies included in role  | Array of GUIDs | yes |
   
 ---
 
-**SAMPLE REQUESTS:**
+**SAMPLE REQUEST:**
 
-Sample #1 - URL-encoded POST body parameters
+URL-encoded POST body parameters
 
-    description="Admin access to Changes and dashboard",
-    service="changes",
-    resources=["urn:changes:dashboard:*","urn:changes:os:*"],
-    access="allow",
-    perms=["create","read","write","delete"]
-
-Sample #2 - URL-encoded POST body parameters
-
-    description="Explicit DENY for dashboard create, write, and delete",
-    service="changes",
-    resources=["urn:changes:dashboard:*"],
-    access="deny",
-    perms=["create","write","delete"]
-
-Sample #3 - URL-encoded POST body parameters
-
-    description="Read access to Changes",
-    service="changes",
-    resources=["urn:changes:os:*"],
-    access="allow",
-    perms=["read"]
+    role_description="Changes ADMIN",
+    policies=["urn:changes:policies:68e56b51-dee0-49e3-bae7-c8f7a9d81c22","urn:changes:policies:6c8d5f4e-aca2-4175-82d2-fcc90b98f659"]
 
 ---
 **SAMPLE SUCCESS RESPONSE:**
@@ -57,8 +35,8 @@ HTTP Response: `201 Created`
 
     {
         "data": {
-            "id": "a346db60-bcb6-4b5f-9a9c-0f94f16538c2",
-            "url": "http://authorization/policies/a346db60-bcb6-4b5f-9a9c-0f94f16538c2"
+            "id": "83be2b7f-bd51-4d59-bca2-6589d5a432cc",
+            "url": "http://authorization/policies/83be2b7f-bd51-4d59-bca2-6589d5a432cc"
         },
         "meta":{
             "status": "success"
@@ -66,11 +44,11 @@ HTTP Response: `201 Created`
     }
 ---
 
-## Reading a Policy
+## Reading a Context Role
 
 **REQUEST:**
 
-     PUT $API_BASE/authorization/v1.0/policies:[policy id]
+     PUT $API_BASE/authorization/v1.0/roles:[role id]
 
 **SAMPLE RESPONSE:**
 
@@ -78,13 +56,8 @@ HTTP Response: `200 OK`
 
     {
         "data": {
-            "id": "a346db60-bcb6-4b5f-9a9c-0f94f16538c2",
-            "url": "http://authorization/policies/a346db60-bcb6-4b5f-9a9c-0f94f16538c2"
-            "description": "Admin access to Changes and dashboard",
-            "service": "changes",
-            "resources": ["urn:changes:dashboard:*","urn:changes:os:*"],
-            "access": "allow",
-            "perms": ["create","read","write","delete"]
+            "role_description": "Changes ADMIN",
+            "policies": ["urn:changes:policies:68e56b51-dee0-49e3-bae7-c8f7a9d81c22","urn:changes:policies:6c8d5f4e-aca2-4175-82d2-fcc90b98f659"]
         },
         "meta":{
             "status": "success"
@@ -92,23 +65,23 @@ HTTP Response: `200 OK`
     }
 
 ---
-## Replacing a Policy
+## Replacing a Role
 
 **REQUEST:**
 
-     PUT $API_BASE/authorization/v1.0/policies:[policy id]
+     PUT $API_BASE/authorization/v1.0/roles:[role id]
 
 ---
 ## Updating a Policy
 
 **REQUEST:**
 
-     POST $API_BASE/authorization/v1.0/policies:[policy id]
+     POST $API_BASE/authorization/v1.0/roles:[role id]
 
 ---
 ## Deleting a Policy
 
 **REQUEST:**
 
-     DELETE $API_BASE/authorization/v1.0/policies:[policy id]
+     DELETE $API_BASE/authorization/v1.0/roles:[role id]
 
