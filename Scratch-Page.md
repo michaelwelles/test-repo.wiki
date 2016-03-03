@@ -72,14 +72,14 @@ HTTP Response: `200 OK`
      PUT $API_BASE/authorization/v1.0/roles:[role id]
 
 ---
-## Updating a Policy
+## Updating a Role
 
 **REQUEST:**
 
      POST $API_BASE/authorization/v1.0/roles:[role id]
 
 ---
-## Deleting a Policy
+## Deleting a Role
 
 **REQUEST:**
 
