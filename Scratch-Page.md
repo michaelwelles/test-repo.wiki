@@ -18,12 +18,10 @@ Include the following parameters as `application/json` form data:
 
 | Field  | Description | Allowed Values | Required ? |
 | ------ | ----------- | -------------- | :--------: |
-| `username` | user's unique id | String (max ??? characters) | yes |
+| `username` | user's unique id | String (max 64 characters) | yes |
 | `user_type` | which DB user associated with | `adama`, `mashery`, or `onelogin` | yes |
   
 ---
-
-
 
 ## Assigning Context Roles to Users
 
@@ -31,8 +29,8 @@ When a role is created, the endpoint returns a GUID used to identify that role i
 
 **REQUEST:**
 
-     POST $API_BASE/authorization/v1.0/users
-
+     POST $API_BASE/authorization/v1.0/users/assignments      // is this right?
+ 
 ---
 **PARAMETERS:**
 
@@ -40,17 +38,19 @@ Include the following parameters as `application/json` form data:
 
 | Field  | Description | Allowed Values | Required ? |
 | ------ | ----------- | -------------- | :--------: |
-| `role_description` | description of role | String (max 255 characters) | no |
-| `policies` | list of policies included in role  | Array of GUIDs | yes |
+| `username` | user's unique id | String (max 64 characters) | yes |
+| `role_id` | role assigned to user | GUID | yes |
+| `resources` | list of resources for that user/role combination | Array of GUIDs | yes |
   
 ---
 
-**SAMPLE REQUEST:**
+**SAMPLE REQUEST:**   ?? can we do multiple assignations
 
 JSON formatted (`Content-Type: application/json`) POST body parameters:
 
     {
-        "role_description": "Changes ADMIN",
+        "user_id": "53982",
+        "role_id": "7f63cf4e-dd7b-4134-9c84-938551c715a6",
         "policies": ["urn:changes:policies:68e56b51-dee0-49e3-bae7-c8f7a9d81c22","urn:changes:policies:6c8d5f4e-aca2-4175-82d2-fcc90b98f659"]
     }
 
