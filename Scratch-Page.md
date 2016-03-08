@@ -9,13 +9,22 @@ What all are the resources a user has access to?
 There are a number of different responses to this 
 
 
-
+Does a user have a specific permission for a specific resource?
      GET $API_BASE/authorization/v1.0/authorized/:[user_id]?resource=xxx&perm=xxx
+
+What permissions does a user have for a specific resource?
      GET $API_BASE/authorization/v1.0/authorized/:[user_id]?resource=xxx
+
+Which resources does a user have a specific permission for?
      GET $API_BASE/authorization/v1.0/authorized/:[user_id]?perm=xxx
+
+What are all the permissions the user has?
      GET $API_BASE/authorization/v1.0/authorized/:[user_id]
 
+Who are all the users with specific permissions for a specific resource?
      GET $API_BASE/authorization/v1.0/authorized?resource=xxx&perm=xxx
+
+Who are all the users with access to a specific resource?
      GET $API_BASE/authorization/v1.0/authorized?resource=xxx
 
 
