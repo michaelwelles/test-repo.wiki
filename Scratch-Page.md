@@ -51,15 +51,19 @@ Once a user has been created, it can be assigned roles and resources.
 ---
 **PARAMETERS:**
 
-Include the following parameters as `application/json` form data for each assignment:
+Include the following parameters as `application/json` form data:
 
 | Field  | Description | Allowed Values | Required ? |
 | ------ | ----------- | -------------- | :--------: |
-| `user_id` | user's unique id | Int (10) | yes |
+| `user_id` | user's unique id | String (max 64 characters) | yes |
 | `role_id` | role assigned to user | GUID | yes |
 | `resources` | list of resources for that user/role combination | Array of GUIDs | yes |
   
 ---
+
+**SAMPLE REQUEST:** 
+
+JSON formatted (`Content-Type: application/json`) POST body parameters:
 
     {
         "user_id": "86453",
@@ -75,47 +79,21 @@ Include the following parameters as `application/json` form data for each assign
         ]
     }
 
-
-**SAMPLE REQUEST:**   ?? can we do multiple assignations
-
-JSON formatted (`Content-Type: application/json`) POST body parameters:
-
-    "assignments": [
-        {
-            "user_id": "53982",
-            "role_id": "7f63cf4e-dd7b-4134-9c84-938551c715a6",
-            "policies": ["urn:changes:policies:68e56b51-dee0-49e3-bae7-c8f7a9d81c22","urn:changes:policies:6c8d5f4e-aca2-4175-82d2-fcc90b98f659"]
-    }, 
-
-
-    "errors": [
-            {
-                "code":"not-found", 
-                "message":"adama_token is required"
-            }
-    ]
-
 ---
 **SAMPLE SUCCESS RESPONSE:**
 
-HTTP Response: `201 Created`
+HTTP Response: `200 OK`
 
-    {
-        "data": {
-            "role_id": "83be2b7f-bd51-4d59-bca2-6589d5a432cc",
-            "url": "http://authorization/policies/83be2b7f-bd51-4d59-bca2-6589d5a432cc"
-        },
-        "meta": {
-            "status": "success"
-        }
-    }
+
+Note: Updating a user's role assignments will overwrite any existing assignment assigned to that user.
+
 ---
 
-## Reading a Context Role
+## Reading a User's Role Assignments
 
 **REQUEST:**
 
-     GET $API_BASE/authorization/v1.0/roles/:[role_id]
+     GET $API_BASE/authorization/v1.0/users/:[user_id]
 
 **SAMPLE RESPONSE:**
 
@@ -132,18 +110,18 @@ HTTP Response: `200 OK`
     }
 
 ---
-## Replacing a Role
+## Replacing a Role Assignment
 
 **REQUEST:**
 
      PUT $API_BASE/authorization/v1.0/roles/:[role_id]
 
 ---
-## Updating a Role
+## Updating a User's Role Assignment
 
 **REQUEST:**
 
-     POST $API_BASE/authorization/v1.0/roles/:[role_id]
+     POST $API_BASE/authorization/v1.0/users/assignments
 
 ---
 ## Deleting a Role
