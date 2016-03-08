@@ -77,7 +77,7 @@ Include the following parameters as `application/json` form data:
 | Field  | Description | Allowed Values | Required ? |
 | ------ | ----------- | -------------- | :--------: |
 | `role_id` | role assigned to user | GUID | yes |
-| `resources` | list of resources for that user/role combination | Array of GUIDs | yes |
+| `resources` | list of resources for that user/role combination | Array of Strings | yes |
   
 ---
 
@@ -104,47 +104,28 @@ JSON formatted (`Content-Type: application/json`) POST body parameters:
 
 HTTP Response: `200 OK`
 
-Note: Updating a user's role assignments will overwrite any existing assignment assigned to that user.
-
----
-
-## Reading a User's Role Assignments
-
-**REQUEST:**
-
-     GET $API_BASE/authorization/v1.0/users/:[user_id]
-
-**SAMPLE RESPONSE:**
-
-HTTP Response: `200 OK`
-
     {
         "data": {
-            "role_description": "Changes ADMIN",
-            "policies": ["urn:changes:policies:68e56b51-dee0-49e3-bae7-c8f7a9d81c22","urn:changes:policies:6c8d5f4e-aca2-4175-82d2-fcc90b98f659"]
+            "user_id": "86453",
+            "url": "http://authorization/users/86453",
+            "username": "joe@mediamath.com",
+            "user_type": "adama",
+            "assignments": [
+                {
+                    "role_id": "6aa65f6f-fe49-492c-842a-32534166932d"
+                    "resources": ["urn:changes:dashboard:admin",urn:changes:os:34526,urn:changes:os:17545]
+                },
+                {
+                    "role_id": "c8f6490b-fb77-47c8-8441-5f6c99b80834"
+                   "resources": ["urn:changes:os:36254","urn:changes:os:92385"]
+                }
+            ]
         },
         "meta": {
             "status": "success"
         }
     }
 
----
-## Replacing a Role Assignment
-
-**REQUEST:**
-
-     PUT $API_BASE/authorization/v1.0/roles/:[role_id]
+Note: Updating a user's role assignments will overwrite any existing assignment assigned to that user.
 
 ---
-## Updating a User's Role Assignment
-
-**REQUEST:**
-
-     POST $API_BASE/authorization/v1.0/users/assignments
-
----
-## Deleting a Role
-
-**REQUEST:**
-
-     DELETE $API_BASE/authorization/v1.0/roles/:[role_id]
