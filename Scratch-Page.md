@@ -5,7 +5,7 @@ Context Roles are collections of one or more policies that can be assigned to us
 
 ## Creating a User
 
-When a user is created, the endpoint returns a user_id to identify that user in future calls.
+When a user is created, the endpoint returns a user_id to identify that user in future calls. The newly created user needs to be associated with an existing user in the DB defined by the user_type parameter.
 
 **REQUEST:**
 
@@ -18,7 +18,7 @@ Include the following parameters as `application/json` form data:
 
 | Field  | Description | Allowed Values | Required ? |
 | ------ | ----------- | -------------- | :--------: |
-| `username` | user's unique id | String (max 64 characters) | yes |
+| `username` | user's unique id in the associated DB | String (max 64 characters) | yes |
 | `user_type` | which DB user associated with | `adama`, `mashery`, or `onelogin` | yes |
 
 ---
@@ -51,21 +51,29 @@ Once a user has been created, it can be assigned roles and resources.
 ---
 **PARAMETERS:**
 
-Include the following parameters as `application/json` form data for each assignement:
+Include the following parameters as `application/json` form data for each assignment:
 
 | Field  | Description | Allowed Values | Required ? |
 | ------ | ----------- | -------------- | :--------: |
-| `username` | user's unique id | String (max 64 characters) | yes |
+| `user_id` | user's unique id | Int (10) | yes |
 | `role_id` | role assigned to user | GUID | yes |
 | `resources` | list of resources for that user/role combination | Array of GUIDs | yes |
   
 ---
 
-{
-    "user": "urn:to_client_:client_id1234",
-    "resources": "urn:changes:*",
-    "role": "b1c62d34-a530-46ca-8336-6571913b7f95"         // ADMIN
-}
+    {
+        "user_id": "86453",
+        "assignments": [
+            {
+                "role_id": "6aa65f6f-fe49-492c-842a-32534166932d"
+                "resources": ["urn:changes:dashboard:admin",urn:changes:os:34526,urn:changes:os:17545]
+            },
+            {
+                "role_id": "c8f6490b-fb77-47c8-8441-5f6c99b80834"
+                "resources": ["urn:changes:os:36254","urn:changes:os:92385"]
+            }
+        ]
+    }
 
 
 **SAMPLE REQUEST:**   ?? can we do multiple assignations
