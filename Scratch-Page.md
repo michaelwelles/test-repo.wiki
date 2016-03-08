@@ -5,7 +5,7 @@ Context Roles are collections of one or more policies that can be assigned to us
 
 ## Creating a User
 
-When a role is created, the endpoint returns a GUID used to identify that role in future calls.
+When a user is created, the endpoint returns a user_id to identify that user in future calls.
 
 **REQUEST:**
 
@@ -20,21 +20,38 @@ Include the following parameters as `application/json` form data:
 | ------ | ----------- | -------------- | :--------: |
 | `username` | user's unique id | String (max 64 characters) | yes |
 | `user_type` | which DB user associated with | `adama`, `mashery`, or `onelogin` | yes |
-  
+
+---
+**SAMPLE SUCCESS RESPONSE:**
+
+HTTP Response: `201 Created`
+
+    {
+        "data": {
+            "user_id": "86453",
+            "url": "http://authorization/users/86453",
+            "uuid": "381d65d8-0d54-4077-a684-8d48933bd65d",
+            "username": "joe@mediamath.com",
+            "user_type": "adama"
+        },
+        "meta": {
+            "status": "success"
+        }
+    }
 ---
 
 ## Assigning Context Roles to Users
 
-When a role is created, the endpoint returns a GUID used to identify that role in future calls.
+Once a user has been created, it can be assigned roles and resources.
 
 **REQUEST:**
 
-     POST $API_BASE/authorization/v1.0/users/assignments      // is this right?
+     POST $API_BASE/authorization/v1.0/users/assignments
  
 ---
 **PARAMETERS:**
 
-Include the following parameters as `application/json` form data:
+Include the following parameters as `application/json` form data for each assignement:
 
 | Field  | Description | Allowed Values | Required ? |
 | ------ | ----------- | -------------- | :--------: |
@@ -44,15 +61,31 @@ Include the following parameters as `application/json` form data:
   
 ---
 
+{
+    "user": "urn:to_client_:client_id1234",
+    "resources": "urn:changes:*",
+    "role": "b1c62d34-a530-46ca-8336-6571913b7f95"         // ADMIN
+}
+
+
 **SAMPLE REQUEST:**   ?? can we do multiple assignations
 
 JSON formatted (`Content-Type: application/json`) POST body parameters:
 
-    {
-        "user_id": "53982",
-        "role_id": "7f63cf4e-dd7b-4134-9c84-938551c715a6",
-        "policies": ["urn:changes:policies:68e56b51-dee0-49e3-bae7-c8f7a9d81c22","urn:changes:policies:6c8d5f4e-aca2-4175-82d2-fcc90b98f659"]
-    }
+    "assignments": [
+        {
+            "user_id": "53982",
+            "role_id": "7f63cf4e-dd7b-4134-9c84-938551c715a6",
+            "policies": ["urn:changes:policies:68e56b51-dee0-49e3-bae7-c8f7a9d81c22","urn:changes:policies:6c8d5f4e-aca2-4175-82d2-fcc90b98f659"]
+    }, 
+
+
+    "errors": [
+            {
+                "code":"not-found", 
+                "message":"adama_token is required"
+            }
+    ]
 
 ---
 **SAMPLE SUCCESS RESPONSE:**
