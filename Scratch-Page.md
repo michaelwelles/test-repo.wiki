@@ -1,7 +1,6 @@
-The users created Users can be assigned Context Roles for a specific set of resources. These Context Roles define what 
+Users can be assigned roles for a specific set of resources. The roles determine what specific access the user has to those resources.
 
-Context Roles are collections of one or more policies that can be assigned to users for specific resources. An individual user can be assigned multiple roles with each role assignment defining policies for a different set of resources. Roles can include policies across multiple services, as long as those services are all associated with the same user type (e.g., Adama).
-
+A user created with the Authorization Service must correspond to an existing user for the service/application (e.g., Adama) associated with the resources the user needs access to.
 
 ## Creating a User
 
@@ -19,9 +18,20 @@ Include the following parameters as `application/json` form data:
 | Field  | Description | Allowed Values | Required ? |
 | ------ | ----------- | -------------- | :--------: |
 | `username` | user's unique id in the associated DB | String (max 64 characters) | yes |
-| `user_type` | which DB user associated with | `adama`, `mashery`, or `onelogin` | yes |
+| `user_type` | which service/application DB a user associated with | `adama`, `mashery`, or `onelogin` | yes |
 
 ---
+
+**SAMPLE REQUEST:**
+
+JSON formatted (`Content-Type: application/json`) POST body parameters:
+
+    {
+        "username": "joe@mediamath.com",
+        "user_type": "adama"
+    }
+---
+
 **SAMPLE SUCCESS RESPONSE:**
 
 HTTP Response: `201 Created`
@@ -32,7 +42,10 @@ HTTP Response: `201 Created`
             "url": "http://authorization/users/86453",
             "username": "joe@mediamath.com",
             "user_type": "adama",
-            "assignments": [ ]
+            "assignments": [ ],
+            "creator_id": "28135",
+            "created_on": "2016-03-05T10:17:47",
+            "updated_on": "2016-03-08T21:20:58"
         },
         "meta": {
             "status": "success"
@@ -53,7 +66,7 @@ HTTP Response: `201 Created`
      POST $API_BASE/authorization/v1.0/users/:[role_id]
 
 ---
-## DELETING a User
+## Deleting a User
 
 **REQUEST:**
 
@@ -119,7 +132,10 @@ HTTP Response: `200 OK`
                     "role_id": "c8f6490b-fb77-47c8-8441-5f6c99b80834"
                    "resources": ["urn:changes:os:36254","urn:changes:os:92385"]
                 }
-            ]
+            ],
+            "creator_id": "28135",
+            "created_on": "2016-03-05T10:17:47",
+            "updated_on": "2016-03-08T21:27:05"
         },
         "meta": {
             "status": "success"
