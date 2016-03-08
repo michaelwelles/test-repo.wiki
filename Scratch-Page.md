@@ -1,11 +1,138 @@
-Users can be assigned roles for a specific set of resources. The roles determine what specific access the user has to those resources.
+**Authorization Requests**
+below are the 
 
-A user created with the Authorization Service must correspond to an existing user for the service/application (e.g., Adama) associated with the resources the user needs access to.
+Does a user have a specific permission for a specific resource (or set of resources)?
+What access does a user have for a specific resource?
+What users are associated with a given resource?
+What all are the resources a user has access to?
 
-## Creating a User
+There are a number of different responses to this 
 
-When a user is created, the endpoint returns a user_id to identify that user in future calls. The newly created user needs to be associated with an existing user in the DB defined by the user_type parameter.
 
+
+     GET $API_BASE/authorization/v1.0/authorized/:[user_id]?resource=xxx&perm=xxx
+     GET $API_BASE/authorization/v1.0/authorized/:[user_id]?resource=xxx
+     GET $API_BASE/authorization/v1.0/authorized/:[user_id]?perm=xxx
+     GET $API_BASE/authorization/v1.0/authorized/:[user_id]
+
+     GET $API_BASE/authorization/v1.0/authorized?resource=xxx&perm=xxx
+     GET $API_BASE/authorization/v1.0/authorized?resource=xxx
+
+
+
+
+
+Role assignments already covered
+
+---
+**REQUEST:**
+
+Does a user have the given permissions for the listed resource(s)?
+
+     GET $API_BASE/authorization/v1.0/authorized/:[user_id]
+
+---
+**PARAMETERS:**
+
+Include the following parameters as `application/json` form data:
+
+| Field  | Description | Allowed Values | Required ? |
+| ------ | ----------- | -------------- | :--------: |
+| `resource` | which service/application DB a user associated with | GUID | yes |
+| `perm` | access permission | String (max 64 characters) | yes |
+
+---
+**SAMPLE REQUEST:**
+
+     GET $API_BASE/authorization/v1.0/authorized/43526?resource=2d9011ed-202b-4b55-a468-58253fe8ae6a&perm=read
+---
+
+**SUCCESS RESPONSE:**
+
+HTTP Response: `200 OK`
+
+    {
+        "authorized": true
+    }
+
+---
+
+
+     GET $API_BASE/authorization/v1.0/authorized?user_id=xxx&resource=xxx&perm=xxx
+
+// What roles and permissions does a user have for the all the resources associated with that user?
+GET $API_BASE/authorization/v1.0/users/[user]
+
+Response: 200
+
+{
+   "data": [
+     {
+       "resource": ["urn:changes:os:7272"],
+       "role": "057f6ec5-c5de-449e-9337-d157545f61d4",    // Should this be included?
+       "role_description": "EDITOR",                      // Should this be included?
+       "perms": ["read","write"]
+     }
+     {
+       "resource": ["urn:changes:os:39865"],
+       "role": "629146a1-f0d1-4998-8cff-000e6a452b7d",
+       "role_description": "READER",
+       "perms": ["read"]
+     }
+   ]
+}
+```
+
+```
+// What role and permissions does a user have for a specific resource (or set of resources)?
+GET $API_BASE/authorization/v1.0/users/[user]?resource=xxx
+
+Response: 200
+
+{
+   "data": {
+      "resource": ["urn:changes:os:9204"],
+      "role": "057f6ec5-c5de-449e-9337-d157545f61d4",    // Should this be included?
+      "perms": ["read","write"]
+   }
+}
+```
+
+**Other Requests**
+
+```
+// What users are associated with a given resource?
+GET $API_BASE/authorization/v1.0/resources/[resource]
+
+Response: 200
+
+{
+   "data": [
+     {
+       "role": "057f6ec5-c5de-449e-9337-d157545f61d4",
+       "user: ["urn:to_client_:client_id3665","urn:to_client_:client_id4539","urn:to_client_:client_id8734"],
+       "role_description": "EDITOR",                      // Should this be included?
+       "perms": ["read","write"]                          // Should this be included?
+     }
+     {
+       "role": "629146a1-f0d1-4998-8cff-000e6a452b7d",
+       "user: ["urn:to_client_:client_id5908","urn:to_client_:client_id8203"],
+       "role_description": "READER",
+       "perms": ["read"]
+     }
+   ]
+}
+```
+
+```
+// Returns policy definition
+GET $API_BASE/authorization/v1.0/policies/[policy]
+```
+
+```
+// Returns role definition
+GET $API_BASE/authorization/v1.0/roles/[role]
+```
 **REQUEST:**
 
      POST $API_BASE/authorization/v1.0/users
