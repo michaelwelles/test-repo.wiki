@@ -1,4 +1,5 @@
 **Authorization Requests**
+
 below are the 
 
 Does a user have a specific permission for a specific resource (or set of resources)?
@@ -8,23 +9,114 @@ What all are the resources a user has access to?
 
 There are a number of different responses to this 
 
+---
+### Does a user have a specific permission for a specific resource?
 
-Does a user have a specific permission for a specific resource?
      GET $API_BASE/authorization/v1.0/authorized/:[user_id]?resource=xxx&perm=xxx
 
-What permissions does a user have for a specific resource?
+**PARAMETERS:**
+
+| Field  | Description | Allowed Values | Required ? |
+| ------ | ----------- | -------------- | :--------: |
+| `resource` | authorized resource | GUID | yes |
+| `perm` | access permission | String (max 64 characters) | yes |
+
+
+**SAMPLE REQUEST:**
+
+     GET $API_BASE/authorization/v1.0/authorized/43526?resource=2d9011ed-202b-4b55-a468-58253fe8ae6a&perm=read
+
+**SUCCESS RESPONSE:**
+
+HTTP Response: `200 OK`
+
+    {
+        "authorized": true
+    }
+
+---
+
+### What permissions does a user have for a specific resource?
+
      GET $API_BASE/authorization/v1.0/authorized/:[user_id]?resource=xxx
 
-Which resources does a user have a specific permission for?
+**PARAMETERS:**
+
+| Field  | Description | Allowed Values | Required ? |
+| ------ | ----------- | -------------- | :--------: |
+| `resource` | authorized resource | GUID | yes |
+
+**SAMPLE REQUEST:**
+
+     GET $API_BASE/authorization/v1.0/authorized/43526?resource=2d9011ed-202b-4b55-a468-58253fe8ae6a
+
+
+**SUCCESS RESPONSE:**
+
+HTTP Response: `200 OK`
+```
+{
+    "data": {
+        "user_id": "43526",
+        "resources": ["2d9011ed-202b-4b55-a468-58253fe8ae6a"],                
+        "perms": ["read","write"]
+    },
+    "meta": {
+        "status": "success"
+    }
+}
+```
+---
+
+### Which resources does a user have a specific permission for?
+
+     GET $API_BASE/authorization/v1.0/authorized/:[user_id]?perm=xxx
+
+**PARAMETERS:**
+
+| Field  | Description | Allowed Values | Required ? |
+| ------ | ----------- | -------------- | :--------: |
+| `perm` | access permission | String (max 64 characters) | yes |
+
+
+**SAMPLE REQUEST:**
+
+     GET $API_BASE/authorization/v1.0/authorized/43526?perm=read
+
+**SUCCESS RESPONSE:**
+
+HTTP Response: `200 OK`
+```
+{
+    "data": {
+        "user_id": "43526",
+        "resources": ["2d9011ed-202b-4b55-a468-58253fe8ae6a","ddba9d1f-8726-4006-a64a-be49674edf5c"],                
+        "perms": ["read"]
+    },
+    "meta": {
+        "status": "success"
+    }
+}
+```
+
+---
+
+     GET $API_BASE/authorization/v1.0/authorized/:[user_id]?resource=xxx
+
+**Which resources does a user have a specific permission for?**
+
      GET $API_BASE/authorization/v1.0/authorized/:[user_id]?perm=xxx
 
 What are all the permissions the user has?
+
      GET $API_BASE/authorization/v1.0/authorized/:[user_id]
 
 Who are all the users with specific permissions for a specific resource?
+
      GET $API_BASE/authorization/v1.0/authorized?resource=xxx&perm=xxx
 
 Who are all the users with access to a specific resource?
+
      GET $API_BASE/authorization/v1.0/authorized?resource=xxx
 
 
