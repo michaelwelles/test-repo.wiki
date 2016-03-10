@@ -1,14 +1,15 @@
 **Authorization Requests**
 
-below are the 
+Listed below are the authorization requests supported by the Authorization Service. The set of requests are designed to answer the following questions:
 
-Does a user have a specific permission for a specific resource (or set of resources)?
-What access does a user have for a specific resource?
-What users are associated with a given resource?
-What all are the resources a user has access to?
+* Does a user have a specific permission for a specific resource?
+* What permissions does a user have for a specific resource?
+* Which resources does a user have a specific permission for?
+* What are all the permissions a user has?
+* Who are all the users with specific permissions for a specific resource?
+* Who are all the users with access to a specific resource?
 
-There are a number of different responses to this 
-
+Additional requests can be included based on customer needs. 
 ---
 ### Does a user have a specific permission for a specific resource?
 
@@ -100,7 +101,7 @@ HTTP Response: `200 OK`
 
 ---
 
-### What are all the permissions the user has?
+### What are all the permissions a user has?
 
      GET $API_BASE/authorization/v1.0/authorized/:[user_id]
 
@@ -158,6 +159,35 @@ HTTP Response: `200 OK`
 
 ---
 
+### Who are all the users with access to a specific resource?
+
+     GET $API_BASE/authorization/v1.0/authorized/:[resource]
+
+**SAMPLE REQUEST:**
+
+     GET $API_BASE/authorization/v1.0/authorized/43526
+
+**SAMPLE SUCCESS RESPONSE:**
+
+HTTP Response: `200 OK`
+```
+{
+    "data": {
+        "user_id": "43526",
+        {
+            "resources": "2d9011ed-202b-4b55-a468-58253fe8ae6a",                
+            "perms": ["read","write"]
+        }
+        {
+            "resources": "ddba9d1f-8726-4006-a64a-be49674edf5c", 
+            "perms": ["read"]           
+        }
+    },
+    "meta": {
+        "status": "success"
+    }
+}
+```
 
 Who are all the users with access to a specific resource?
 
