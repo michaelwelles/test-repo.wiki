@@ -10,6 +10,7 @@ Listed below are the authorization requests supported by the Authorization Servi
 * Who are all the users with access to a specific resource?
 
 Additional requests can be included based on customer needs. 
+
 ---
 ### Does a user have a specific permission for a specific resource?
 
@@ -137,6 +138,13 @@ HTTP Response: `200 OK`
 
      GET $API_BASE/authorization/v1.0/authorized?resource=xxx&perm=xxx
 
+**PARAMETERS:**
+
+| Field  | Description | Allowed Values | Required ? |
+| ------ | ----------- | -------------- | :--------: |
+| `resource` | authorized resource | GUID | yes |
+| `perm` | access permission | String (max 64 characters) | yes |
+
 **SAMPLE REQUEST:**
 
      GET $API_BASE/authorization/v1.0/authorized?resource=2d9011ed-202b-4b55-a468-58253fe8ae6a&perm=read,write
@@ -161,11 +169,17 @@ HTTP Response: `200 OK`
 
 ### Who are all the users with access to a specific resource?
 
-     GET $API_BASE/authorization/v1.0/authorized/:[resource]
+     GET $API_BASE/authorization/v1.0/authorized?resource=xxx
+
+**PARAMETERS:**
+
+| Field  | Description | Allowed Values | Required ? |
+| ------ | ----------- | -------------- | :--------: |
+| `resource` | authorized resource | GUID | yes |
 
 **SAMPLE REQUEST:**
 
-     GET $API_BASE/authorization/v1.0/authorized/43526
+     GET $API_BASE/authorization/v1.0/authorized?resource=14050de1-a445-4dfb-96e9-28efa9f8dc41
 
 **SAMPLE SUCCESS RESPONSE:**
 
@@ -173,14 +187,14 @@ HTTP Response: `200 OK`
 ```
 {
     "data": {
-        "user_id": "43526",
+        "resources": "2d9011ed-202b-4b55-a468-58253fe8ae6a",
         {
-            "resources": "2d9011ed-202b-4b55-a468-58253fe8ae6a",                
-            "perms": ["read","write"]
+            "perms": ["write"],              
+            "user_id": ["77526","54911","49720"]
         }
         {
-            "resources": "ddba9d1f-8726-4006-a64a-be49674edf5c", 
-            "perms": ["read"]           
+            "perms": ["read"],
+            "user_id": ["10043","54911"]
         }
     },
     "meta": {
@@ -188,10 +202,3 @@ HTTP Response: `200 OK`
     }
 }
 ```
-
-Who are all the users with access to a specific resource?
-
-     GET $API_BASE/authorization/v1.0/authorized?resource=xxx
-
-
----
