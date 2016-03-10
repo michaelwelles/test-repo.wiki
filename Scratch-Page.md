@@ -1,6 +1,6 @@
 **Authorization Requests**
 
-Listed below are the authorization requests supported by the Authorization Service. The set of requests are designed to answer the following questions:
+Listed below are some suggested authorization requests. The set of requests are designed to answer the following questions:
 
 * Does a user have a specific permission for a specific resource?
 * What permissions does a user have for a specific resource?
@@ -91,8 +91,8 @@ HTTP Response: `200 OK`
 {
     "data": {
         "user_id": "43526",
-        "resources": ["2d9011ed-202b-4b55-a468-58253fe8ae6a","ddba9d1f-8726-4006-a64a-be49674edf5c"],                
-        "perms": ["read"]
+        "perms": ["read"],
+        "resources": ["2d9011ed-202b-4b55-a468-58253fe8ae6a","ddba9d1f-8726-4006-a64a-be49674edf5c"]
     },
     "meta": {
         "status": "success"
