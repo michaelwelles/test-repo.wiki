@@ -1,4 +1,38 @@
-**Authorization Requests**
+**Response Codes**
+
+| Status Code | Status Code Description | Error Code | Error Message | Context | Causes |
+| ----------- | ---------- | ------------- | ----------- | ------- | :-----: |
+| `200 - OK` | Standard response for successful HTTP requests | N/A | N/A | `GET`, `PUT`(?), `HEAD`(?), `DELETE` | Successful call |
+| `201 - Created` | Request has been fulfilled, resulting in the creation of a new resource | N/A | N/A | `POST`, `PUT`(?) | Creation of new policy, role, or role assignment |
+| `400 - Bad Request` | Server can't/won't process request due to a request error | invalidParameter | One or more parameters are invalid | `POST`,  `GET`, `PUT`(?), `HEAD`(?), `DELETE` | Creation of new policy, role, or role assignment |
+| `400 - Bad Request` | Server can't/won't process request due to a request error | missingParameter | One or more required parameters are missing | `POST`,  `GET`, `PUT`(?), `HEAD`(?), `DELETE` | Creation of new policy, role, or role assignment |
+
+
+badRequest
+keyExpired
+keyInvalid
+invalidParameter
+unknownApi
+
+https://developers.google.com/doubleclick-search/v2/standard-error-responses#BAD_REQUEST
+
+
+| `perm` | access permission | String (max 64 characters) | yes |
+
+
+Not 304 ?
+
+- 200 - OK
+- 201 - Created
+- 304 - Not Modified
+- 400 - Bad Request
+- 401 - Unauthorized
+- 403 - Forbidden
+- 404 – Not Found
+- 500 - Internal Server Error
+
+
+
 
 Listed below are some suggested authorization requests. The set of requests are designed to answer the following questions:
 
