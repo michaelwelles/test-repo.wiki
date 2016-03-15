@@ -1,238 +1,53 @@
-**Response Codes**
+# Response Codes
 
-| Status Code | Status Code Description | Error Code | Error Message | Context | Causes |
-| ----------- | ---------- | ------------- | ----------- | ------- | :-----: |
-| `200 - OK` | Standard response for successful HTTP requests | N/A | N/A | `GET`, `PUT`(?), `HEAD`(?), `DELETE` | Successful call |
-| `201 - Created` | Request has been fulfilled, resulting in the creation of a new resource | N/A | N/A | `POST`, `PUT`(?) | Creation of new policy, role, or role assignment |
-| `400 - Bad Request` | Server can't/won't process request due to a request error | invalidParameter | One or more parameters are invalid | `POST`,  `GET`, `PUT`(?), `HEAD`(?), `DELETE` | Creation of new policy, role, or role assignment |
-| `400 - Bad Request` | Server can't/won't process request due to a request error | missingParameter | One or more required parameters are missing | `POST`,  `GET`, `PUT`(?), `HEAD`(?), `DELETE` | Creation of new policy, role, or role assignment |
 
+**Status Code:**  `200 - OK` 
 
-badRequest
-keyExpired
-keyInvalid
-invalidParameter
-unknownApi
+**Status Code Description:** Standard response for successful HTTP request 
 
-https://developers.google.com/doubleclick-search/v2/standard-error-responses#BAD_REQUEST
+| Error Code | Status Message | Context |
+| ------------- | ----------- | ------- |
+| N/A | Success | `GET`, `PUT`(?), `HEAD`(?),  `DELETE` |
 
+----
+**Status Code:**  `201 - Created`
 
-| `perm` | access permission | String (max 64 characters) | yes |
+**Status Code Description:** Successful request, resulting in creation of a resource 
 
+| Error Code | Status Message | Context |
+| ------------- | ----------- | ------- |
+| N/A | Resource created | `POST`,  `PUT`(?) |
 
-Not 304 ?
+----
+**Status Code:**  `400 - Bad Request`
 
-- 200 - OK
-- 201 - Created
-- 304 - Not Modified
-- 400 - Bad Request
-- 401 - Unauthorized
-- 403 - Forbidden
-- 404 – Not Found
-- 500 - Internal Server Error
+**Status Code Description:** Server can't process request due to client error
 
+| Error Code | Status Message | Context |
+| ------------- | ----------- | ------- |
+| `unknownApi` | API request is not recognized | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `parseError` | Request body could not be parsed | `POST`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `invalidParameter` | One or more required parameters are invalid | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `missingParameter` | One or more required parameters are missing | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `keyExpired` | API key has expired | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `keyInvalid` | API key is invalid | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `badRequest` | Request is invalid or properly formatted | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
 
+----
+**Status Code:**  `401 - Unauthorized`
 
+**Status Code Description:** The required authentication was not provided
 
-Listed below are some suggested authorization requests. The set of requests are designed to answer the following questions:
+| Error Code | Status Message | Context |
+| ------------- | ----------- | ------- |
+| `unauthorized` | You are not authorized to make this request | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `sessionExpired` | Session has expired | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
 
-* Does a user have a specific permission for a specific resource?
-* What permissions does a user have for a specific resource?
-* Which resources does a user have a specific permission for?
-* What are all the permissions a user has?
-* Who are all the users with specific permissions for a specific resource?
-* Who are all the users with access to a specific resource?
+----
+**Status Code:**  `403 - Forbidden`
 
-Additional requests can be included based on customer needs. 
+**Status Code Description:** The required authorization was not provided
 
----
-### Does a user have a specific permission for a specific resource?
-
-     GET $API_BASE/authorization/v1.0/authorized/:[user_id]?resource=xxx&perm=xxx
-
-**PARAMETERS:**
-
-| Field  | Description | Allowed Values | Required ? |
-| ------ | ----------- | -------------- | :--------: |
-| `resource` | authorized resource | GUID | yes |
-| `perm` | access permission | String (max 64 characters) | yes |
-
-
-**SAMPLE REQUEST:**
-
-     GET $API_BASE/authorization/v1.0/authorized/43526?resource=2d9011ed-202b-4b55-a468-58253fe8ae6a&perm=read
-
-**SAMPLE SUCCESS RESPONSE:**
-
-HTTP Response: `200 OK`
-
-    {
-        "authorized": true
-    }
-
----
-
-### What permissions does a user have for a specific resource?
-
-     GET $API_BASE/authorization/v1.0/authorized/:[user_id]?resource=xxx
-
-**PARAMETERS:**
-
-| Field  | Description | Allowed Values | Required ? |
-| ------ | ----------- | -------------- | :--------: |
-| `resource` | authorized resource | GUID | yes |
-
-**SAMPLE REQUEST:**
-
-     GET $API_BASE/authorization/v1.0/authorized/43526?resource=2d9011ed-202b-4b55-a468-58253fe8ae6a
-
-
-**SAMPLE SUCCESS RESPONSE:**
-
-HTTP Response: `200 OK`
-```
-{
-    "data": {
-        "user_id": "43526",
-        "resources": ["2d9011ed-202b-4b55-a468-58253fe8ae6a"],                
-        "perms": ["read","write"]
-    },
-    "meta": {
-        "status": "success"
-    }
-}
-```
----
-
-### Which resources does a user have a specific permission for?
-
-     GET $API_BASE/authorization/v1.0/authorized/:[user_id]?perm=xxx
-
-**PARAMETERS:**
-
-| Field  | Description | Allowed Values | Required ? |
-| ------ | ----------- | -------------- | :--------: |
-| `perm` | access permission | String (max 64 characters) | yes |
-
-**SAMPLE REQUEST:**
-
-     GET $API_BASE/authorization/v1.0/authorized/43526?perm=read
-
-**SAMPLE SUCCESS RESPONSE:**
-
-HTTP Response: `200 OK`
-```
-{
-    "data": {
-        "user_id": "43526",
-        "perms": ["read"],
-        "resources": ["2d9011ed-202b-4b55-a468-58253fe8ae6a","ddba9d1f-8726-4006-a64a-be49674edf5c"]
-    },
-    "meta": {
-        "status": "success"
-    }
-}
-```
-
----
-
-### What are all the permissions a user has?
-
-     GET $API_BASE/authorization/v1.0/authorized/:[user_id]
-
-**SAMPLE REQUEST:**
-
-     GET $API_BASE/authorization/v1.0/authorized/43526
-
-**SAMPLE SUCCESS RESPONSE:**
-
-HTTP Response: `200 OK`
-```
-{
-    "data": {
-        "user_id": "43526",
-        {
-            "resources": "2d9011ed-202b-4b55-a468-58253fe8ae6a",                
-            "perms": ["read","write"]
-        }
-        {
-            "resources": "ddba9d1f-8726-4006-a64a-be49674edf5c", 
-            "perms": ["read"]           
-        }
-    },
-    "meta": {
-        "status": "success"
-    }
-}
-```
-
----
-
-### Who are all the users with specific permissions for a specific resource?
-
-     GET $API_BASE/authorization/v1.0/authorized?resource=xxx&perm=xxx
-
-**PARAMETERS:**
-
-| Field  | Description | Allowed Values | Required ? |
-| ------ | ----------- | -------------- | :--------: |
-| `resource` | authorized resource | GUID | yes |
-| `perm` | access permission | String (max 64 characters) | yes |
-
-**SAMPLE REQUEST:**
-
-     GET $API_BASE/authorization/v1.0/authorized?resource=2d9011ed-202b-4b55-a468-58253fe8ae6a&perm=read,write
-
-**SAMPLE SUCCESS RESPONSE:**
-
-HTTP Response: `200 OK`
-```
-{
-    "data": {
-        "resources": ["2d9011ed-202b-4b55-a468-58253fe8ae6a"],
-        "perms": ["read","write"],
-        "user_ids": ["43526","72943","13329","97832","43526"]
-    },
-    "meta": {
-        "status": "success"
-    }
-}
-```
-
----
-
-### Who are all the users with access to a specific resource?
-
-     GET $API_BASE/authorization/v1.0/authorized?resource=xxx
-
-**PARAMETERS:**
-
-| Field  | Description | Allowed Values | Required ? |
-| ------ | ----------- | -------------- | :--------: |
-| `resource` | authorized resource | GUID | yes |
-
-**SAMPLE REQUEST:**
-
-     GET $API_BASE/authorization/v1.0/authorized?resource=14050de1-a445-4dfb-96e9-28efa9f8dc41
-
-**SAMPLE SUCCESS RESPONSE:**
-
-HTTP Response: `200 OK`
-```
-{
-    "data": {
-        "resources": "2d9011ed-202b-4b55-a468-58253fe8ae6a",
-        {
-            "perms": ["write"],              
-            "user_id": ["77526","54911","49720"]
-        }
-        {
-            "perms": ["read"],
-            "user_id": ["10043","54911"]
-        }
-    },
-    "meta": {
-        "status": "success"
-    }
-}
-```
+| Error Code | Status Message | Context |
+| ------------- | ----------- | ------- |
+| `unauthorized` | You are not authorized to make this request | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
