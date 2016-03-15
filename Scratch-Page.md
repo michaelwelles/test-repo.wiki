@@ -3,7 +3,7 @@
 
 **Status Code:**  `200 - OK` 
 
-**Status Code Description:** Standard response for successful HTTP request 
+Standard response for successful HTTP request 
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
@@ -12,7 +12,7 @@
 ----
 **Status Code:**  `201 - Created`
 
-**Status Code Description:** Successful request, resulting in creation of a resource 
+Successful request, resulting in creation of a resource 
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
@@ -21,33 +21,54 @@
 ----
 **Status Code:**  `400 - Bad Request`
 
-**Status Code Description:** Server can't process request due to client error
+Server can't process request due to client error
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
 | `unknownApi` | API request is not recognized | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
 | `parseError` | Request body could not be parsed | `POST`, `PUT`(?), `HEAD`(?), `DELETE` |
-| `invalidParameter` | One or more required parameters are invalid | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `invalidParameter` | One or more parameters are invalid | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
 | `missingParameter` | One or more required parameters are missing | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `badRequest` | Request is invalid or improperly formatted | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
 | `keyExpired` | API key has expired | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
 | `keyInvalid` | API key is invalid | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
-| `badRequest` | Request is invalid or properly formatted | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
 
 ----
 **Status Code:**  `401 - Unauthorized`
 
-**Status Code Description:** The required authentication was not provided
+The required authentication credentials were not provided
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
-| `unauthorized` | You are not authorized to make this request | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `unauthorized` | Authentication credentials aren't valid for this request | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `authenticationMissing` | Authentication credentials are missing | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
 | `sessionExpired` | Session has expired | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
 
 ----
 **Status Code:**  `403 - Forbidden`
 
-**Status Code Description:** The required authorization was not provided
+The required authorization was not provided
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
 | `unauthorized` | You are not authorized to make this request | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `rateLimitExceeded` | Too many requests have been made within a given time span | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+
+----
+**Status Code:**  `404 - Not Found`
+
+A requested resource could not be found
+
+| Error Code | Status Message | Context |
+| ------------- | ----------- | ------- |
+| `notFound` | A resource associated with the request could not be found | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+
+----
+**Status Code:**  `500 - Internal Server Error`
+
+Server failed to fulfill a valid request
+
+| Error Code | Status Message | Context |
+| ------------- | ----------- | ------- |
+| `internalError` | The request failed due to an internal error | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+
