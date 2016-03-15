@@ -70,5 +70,5 @@ Server failed to fulfill a valid request
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
-| `internalError` | The request failed due to an internal error | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `internalError` | Request failed due to an internal error | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
 
