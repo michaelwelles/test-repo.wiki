@@ -1,24 +1,45 @@
 # Response Codes
 
+## Success Codes
 
 **Status Code:**  `200 - OK` 
 
 Standard response for successful HTTP request 
 
-| Error Code | Status Message | Context |
-| ------------- | ----------- | ------- |
-| N/A | Success | `GET`, `PUT`(?), `HEAD`(?),  `DELETE` |
+|Status Message | Context |
+| ------------- | ------- |
+| Success | `GET`, `PUT`, `DELETE` |
 
 ----
 **Status Code:**  `201 - Created`
 
 Successful request, resulting in creation of a resource 
 
-| Error Code | Status Message | Context |
-| ------------- | ----------- | ------- |
-| N/A | Resource created | `POST`,  `PUT`(?) |
+|Status Message | Context |
+| ------------- | ------- |
+| Success | `POST`,  `PUT` |
 
 ----
+
+**Sample Success Response:**
+
+```
+{
+  "data" : {
+       "organization_id": ["108587"],
+       "agency_id": ["20172","38265","63991"],
+       "advertiser_id": ["463501","65537","83542","93962"]
+  },
+  "meta" : {
+      "status" : "success"
+  }
+}
+```
+
+--------
+
+## Error Codes
+
 **Status Code:**  `400 - Bad Request`
 
 Server can't process request due to client error
@@ -34,25 +55,24 @@ Server can't process request due to client error
 | `keyInvalid` | API key is invalid | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
 
 ----
+
 **Status Code:**  `401 - Unauthorized`
 
-The required authentication credentials were not provided
+Authentication credentials were not provided
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
-| `unauthorized` | Authentication credentials aren't valid for this request | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
-| `authenticationMissing` | Authentication credentials are missing | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
-| `sessionExpired` | Session has expired | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `authenticationMissing` | Authentication credentials were not provided | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
 
 ----
 **Status Code:**  `403 - Forbidden`
 
-The required authorization was not provided
+Valid authentication and authorization for this request were not provided
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
 | `unauthorized` | You are not authorized to make this request | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
-| `rateLimitExceeded` | Too many requests have been made within a given time span | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `sessionExpired` | Session has expired | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
 
 ----
 **Status Code:**  `404 - Not Found`
@@ -64,6 +84,17 @@ A requested resource could not be found
 | `notFound` | A resource associated with the request could not be found | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
 
 ----
+**Status Code:**  `429 - Forbidden`
+
+The required authorization was not provided
+
+| Error Code | Status Message | Context |
+| ------------- | ----------- | ------- |
+| `unauthorized` | You are not authorized to make this request | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `rateLimitExceeded` | Too many requests have been made within a given time span | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+
+----
+
 **Status Code:**  `500 - Internal Server Error`
 
 Server failed to fulfill a valid request
