@@ -44,7 +44,7 @@ Successful request, resulting in creation of a resource
 
 Server can't process request due to client error
 
-| Error Code | Status Message | Context |
+| Error Code | Error Message | Context |
 | ------------- | ----------- | ------- |
 | `unknownApi` | API request is not recognized | `POST`, `GET`, `PUT`, `DELETE` |
 | `parseError` | request body could not be parsed | `POST`, `PUT`, `DELETE` |
@@ -58,7 +58,7 @@ Server can't process request due to client error
 
 The required authentication credentials were not provided for this request
 
-| Error Code | Status Message | Context |
+| Error Code | Error Message | Context |
 | ------------- | ----------- | ------- |
 | `invalidAuthentication` | authentication credentials are not valid for this request | `POST`, `GET`, `PUT`, `DELETE` |
 | `missingAuthentication` | authentication credentials were not provided | `POST`, `GET`, `PUT`, `DELETE` |
@@ -68,7 +68,7 @@ The required authentication credentials were not provided for this request
 
 Valid authorization was not provided for this request
 
-| Error Code | Status Message | Context |
+| Error Code | Error Message | Context |
 | ------------- | ----------- | ------- |
 | `unauthorized` | authorization is not valid for this request | `POST`, `GET`, `PUT`, `DELETE` |
 | `expiredSession` | session has expired | `POST`, `GET`, `PUT`, `DELETE` |
@@ -80,7 +80,7 @@ Valid authorization was not provided for this request
 
 A requested resource could not be found
 
-| Error Code | Status Message | Context |
+| Error Code | Error Message | Context |
 | ------------- | ----------- | ------- |
 | `notFound` | a resource associated with this request could not be found | `POST`, `GET`, `PUT`, `DELETE` |
 
@@ -89,7 +89,7 @@ A requested resource could not be found
 
 The required authorization was not provided
 
-| Error Code | Status Message | Context |
+| Error Code | Error Message | Context |
 | ------------- | ----------- | ------- |
 | `rateLimitExceeded` | too many requests have been made within a given time span | `POST`, `GET`, `PUT`, `DELETE` |
 
@@ -99,7 +99,7 @@ The required authorization was not provided
 
 Server failed to fulfill a valid request
 
-| Error Code | Status Message | Context |
+| Error Code | Error Message | Context |
 | ------------- | ----------- | ------- |
 | `internalError` | request failed due to an internal error | `POST`, `GET`, `PUT`, `DELETE` |
 
@@ -111,7 +111,7 @@ Server failed to fulfill a valid request
 {
     "errors": [
             {
-                "code": "keyExpired", 
+                "code": "expiredKey", 
                 "message": "API key has expired"
             }
     ]
