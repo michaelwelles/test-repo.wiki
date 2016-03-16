@@ -22,7 +22,7 @@ Successful request, resulting in creation of a resource
 ----
 
 **Sample Success Response:**
-
+`200 - OK`
 ```
 {
   "data" : {
@@ -60,6 +60,7 @@ Authentication credentials were not provided
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
+| `unauthorized` | request did not provide proper authentication | `POST`, `GET`, `PUT`, `DELETE` |
 | `authenticationMissing` | authentication credentials were not provided | `POST`, `GET`, `PUT`, `DELETE` |
 
 ----
@@ -103,18 +104,16 @@ Server failed to fulfill a valid request
 | `internalError` | request failed due to an internal error | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
 
 **Sample Error Response**
-
+`403 - Forbidden`
 ```
 {
     "errors": [
             {
-                "code":"not-found", 
-                "message":"adama_token is required"
+                "code": "keyExpired", 
+                "message": "API key has expired"
             }
     ]
     "meta": {
         "status": "error"
 }  
 ```
-
-Note: 
