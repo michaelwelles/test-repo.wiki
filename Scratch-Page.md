@@ -8,7 +8,7 @@ Standard response for successful HTTP request
 
 |Status Message | Context |
 | ------------- | ------- |
-| Success | `GET`, `PUT`, `DELETE` |
+| success | `GET`, `PUT`, `DELETE` |
 
 ----
 **Status Code:**  `201 - Created`
@@ -17,7 +17,7 @@ Successful request, resulting in creation of a resource
 
 |Status Message | Context |
 | ------------- | ------- |
-| Success | `POST`,  `PUT` |
+| success | `POST`,  `PUT` |
 
 ----
 
@@ -46,13 +46,11 @@ Server can't process request due to client error
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
-| `unknownApi` | API request is not recognized | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
-| `parseError` | Request body could not be parsed | `POST`, `PUT`(?), `HEAD`(?), `DELETE` |
-| `invalidParameter` | One or more parameters are invalid | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
-| `missingParameter` | One or more required parameters are missing | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
-| `badRequest` | Request is invalid or improperly formatted | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
-| `keyExpired` | API key has expired | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
-| `keyInvalid` | API key is invalid | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `unknownApi` | API request is not recognized | `POST`, `GET`, `PUT`, `DELETE` |
+| `parseError` | request body could not be parsed | `POST`, `PUT`, `DELETE` |
+| `invalidParameter` | one or more parameters are invalid | `POST`, `GET`, `PUT`, `DELETE` |
+| `missingParameter` | one or more required parameters are missing | `POST`, `GET`, `PUT`, `DELETE` |
+| `badRequest` | request is invalid or improperly formatted | `POST`, `GET`, `PUT`, `DELETE` |
 
 ----
 
@@ -62,7 +60,7 @@ Authentication credentials were not provided
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
-| `authenticationMissing` | Authentication credentials were not provided | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `authenticationMissing` | authentication credentials were not provided | `POST`, `GET`, `PUT`, `DELETE` |
 
 ----
 **Status Code:**  `403 - Forbidden`
@@ -71,8 +69,10 @@ Valid authentication and authorization for this request were not provided
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
-| `unauthorized` | You are not authorized to make this request | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
-| `sessionExpired` | Session has expired | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `unauthorized` | request did not provide proper authentication/authorization | `POST`, `GET`, `PUT`, `DELETE` |
+| `sessionExpired` | session has expired | `POST`, `GET`, `PUT`, `DELETE` |
+| `keyExpired` | API key has expired | `POST`, `GET`, `PUT`, `DELETE` |
+| `keyInvalid` | API key is invalid | `POST`, `GET`, `PUT`, `DELETE` |
 
 ----
 **Status Code:**  `404 - Not Found`
@@ -81,17 +81,16 @@ A requested resource could not be found
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
-| `notFound` | A resource associated with the request could not be found | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `notFound` | a resource associated with the request could not be found | `POST`, `GET`, `PUT`, `DELETE` |
 
 ----
-**Status Code:**  `429 - Forbidden`
+**Status Code:**  `429 - Too Many Requests`
 
 The required authorization was not provided
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
-| `unauthorized` | You are not authorized to make this request | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
-| `rateLimitExceeded` | Too many requests have been made within a given time span | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `rateLimitExceeded` | too many requests have been made within a given time span | `POST`, `GET`, `PUT`, `DELETE` |
 
 ----
 
@@ -101,5 +100,21 @@ Server failed to fulfill a valid request
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
-| `internalError` | Request failed due to an internal error | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `internalError` | request failed due to an internal error | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
 
+**Sample Error Response**
+
+```
+{
+    "errors": [
+            {
+                "code":"not-found", 
+                "message":"adama_token is required"
+            }
+    ]
+    "meta": {
+        "status": "error"
+}  
+```
+
+Note: 
