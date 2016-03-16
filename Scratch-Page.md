@@ -31,7 +31,7 @@ Successful request, resulting in creation of a resource
        "advertiser_id": ["463501","65537","83542","93962"]
   },
   "meta" : {
-      "status" : "success"
+      "status": "success"
   }
 }
 ```
@@ -56,24 +56,24 @@ Server can't process request due to client error
 
 **Status Code:**  `401 - Unauthorized`
 
-Authentication credentials were not provided
+The required authentication credentials were not provided for this request
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
-| `unauthorized` | request did not provide proper authentication | `POST`, `GET`, `PUT`, `DELETE` |
-| `authenticationMissing` | authentication credentials were not provided | `POST`, `GET`, `PUT`, `DELETE` |
+| `invalidAuthentication` | authentication credentials are not valid for this request | `POST`, `GET`, `PUT`, `DELETE` |
+| `missingAuthentication` | authentication credentials were not provided | `POST`, `GET`, `PUT`, `DELETE` |
 
 ----
 **Status Code:**  `403 - Forbidden`
 
-Valid authentication and authorization for this request were not provided
+Valid authorization was not provided for this request
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
-| `unauthorized` | request did not provide proper authentication/authorization | `POST`, `GET`, `PUT`, `DELETE` |
-| `sessionExpired` | session has expired | `POST`, `GET`, `PUT`, `DELETE` |
-| `keyExpired` | API key has expired | `POST`, `GET`, `PUT`, `DELETE` |
-| `keyInvalid` | API key is invalid | `POST`, `GET`, `PUT`, `DELETE` |
+| `unauthorized` | authorization is not valid for this request | `POST`, `GET`, `PUT`, `DELETE` |
+| `expiredSession` | session has expired | `POST`, `GET`, `PUT`, `DELETE` |
+| `expiredKey` | API key has expired | `POST`, `GET`, `PUT`, `DELETE` |
+| `invalidKey` | API key is invalid | `POST`, `GET`, `PUT`, `DELETE` |
 
 ----
 **Status Code:**  `404 - Not Found`
@@ -82,7 +82,7 @@ A requested resource could not be found
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
-| `notFound` | a resource associated with the request could not be found | `POST`, `GET`, `PUT`, `DELETE` |
+| `notFound` | a resource associated with this request could not be found | `POST`, `GET`, `PUT`, `DELETE` |
 
 ----
 **Status Code:**  `429 - Too Many Requests`
@@ -101,7 +101,9 @@ Server failed to fulfill a valid request
 
 | Error Code | Status Message | Context |
 | ------------- | ----------- | ------- |
-| `internalError` | request failed due to an internal error | `POST`, `GET`, `PUT`(?), `HEAD`(?), `DELETE` |
+| `internalError` | request failed due to an internal error | `POST`, `GET`, `PUT`, `DELETE` |
+
+-----
 
 **Sample Error Response**
 `403 - Forbidden`
