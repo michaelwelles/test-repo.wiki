@@ -57,12 +57,11 @@ Check out everything awesome we did in only 2 weeks!
 [Auth Sprint 94](#auth-sprint-94)
 
 ## Auth Squad 2016-08
-(4/11 - 4/25)
+April 11 - 25
 * IN PROGRESS
 
 ## Auth Squad 2016-07
-(3/29 - 4/11)
-
+March 29 - April 11
 * Connection caching in Adama
 * Memcache for user_permissions
 * Improved Kibanna logging for Adama
@@ -70,13 +69,14 @@ Check out everything awesome we did in only 2 weeks!
 * Coming soon improved memcached keys with more randomized seeding.
 * Progress in authorization service user + role + service association
 
-## Auth Squad 2016-06 (3/14 - 3/29)
-
+## Auth Squad 2016-06
+March 14 - 29
 * JWS is in production
 * Auth.go for QA8 is on Amazon
 * Performance improvements to Adama.
 
-## Auth Squad 2016-05 (2/29 - 3/14)
+## Auth Squad 2016-05
+February 29 - March 14
 
 * Strand 3.0 Login for SAML Integration
 * Create roles in authorization service
