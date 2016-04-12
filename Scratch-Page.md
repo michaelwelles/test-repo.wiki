@@ -56,10 +56,12 @@ Check out everything awesome we did in only 2 weeks!
 
 [Auth Sprint 94](#auth-sprint-94)
 
-## Auth Squad 2016-08 (4/11 - 4/25)
+## Auth Squad 2016-08
+(4/11 - 4/25)
 * IN PROGRESS
 
-## Auth Squad 2016-07 (3/29 - 4/11)
+## Auth Squad 2016-07
+(3/29 - 4/11)
 
 * Connection caching in Adama
 * Memcache for user_permissions
