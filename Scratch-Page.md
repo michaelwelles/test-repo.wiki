@@ -70,13 +70,13 @@ March 29 - April 11
 * Progress in authorization service user + role + service association
 
 ## Auth Squad 2016-06
-March 14 - 29
+**March 14 - 29**
 * JWS is in production
 * Auth.go for QA8 is on Amazon
 * Performance improvements to Adama.
 
 ## Auth Squad 2016-05
-February 29 - March 14
+**February 29 - March 14**
 
 * Strand 3.0 Login for SAML Integration
 * Create roles in authorization service
