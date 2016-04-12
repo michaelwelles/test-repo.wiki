@@ -57,11 +57,11 @@ Check out everything awesome we did in only 2 weeks!
 [Auth Sprint 94](#auth-sprint-94)
 
 ## Auth Squad 2016-08
-April 11 - 25
+**April 11 - 25**
 * IN PROGRESS
 
 ## Auth Squad 2016-07
-March 29 - April 11
+**March 29 - April 11**
 * Connection caching in Adama
 * Memcache for user_permissions
 * Improved Kibanna logging for Adama
@@ -77,21 +77,20 @@ March 29 - April 11
 
 ## Auth Squad 2016-05
 **February 29 - March 14**
-
 * Strand 3.0 Login for SAML Integration
 * Create roles in authorization service
 * Permission Trees are in production
 * JWT Token support is baked into Janus now.
 * Template::Pure
 
-## Auth Squad 2016-04 (2/16 - 2/29)
-
+## Auth Squad 2016-04
+**February 16 - 29**
 * Janus uses User service
 * Integration tests for Janus are significantly faster
 * Making some progress on the Authorization routes
 
-## Auth Squad 2016-03 (2/1 - 2/16)
-
+## Auth Squad 2016-03
+**February 1 - 16**
 * Client credentials grant flow added to OAuth2
 
 ## Auth Sprint 114
