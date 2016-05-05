@@ -24,7 +24,7 @@ The basic components of the new service are:
 
 Below is a sample of how the Authorization Service might be applied to Changes, the change/event-logging service.
 
-## Create a Policy
+### Create a Policy
 
 **SAMPLE REQUEST:**
 
@@ -45,7 +45,7 @@ Returns a policy_id
 
 ---
 
-## Create a Role
+### Create a Role
 
 **SAMPLE REQUEST:**
 
@@ -62,7 +62,7 @@ Returns a role_id
 
 ---
 
-## Assign a Role to a User
+### Assign a Role to a User
 
 **SAMPLE REQUEST:**
 
