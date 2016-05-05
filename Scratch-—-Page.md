@@ -13,10 +13,10 @@ The basic components of the new service are:
 
 ## Additional Documentation:
 
-* [Policies](https://github.com/MediaMath/auth.go/wiki/Policies)
-* [Context Roles](https://github.com/MediaMath/auth.go/wiki/Context-Roles)
-* [Users and Role Assignments](https://github.com/MediaMath/auth.go/wiki/Users-and-Role-Assignments)
-* [Policy Evaluation Rules](https://github.com/MediaMath/auth.go/wiki/Policy-Evaluation-Rules)
+* [Policies](https://github.com/MediaMath/auth.go/wiki/Authorization-Service-%E2%80%94-Policies)
+* [Roles](https://github.com/MediaMath/auth.go/wiki/Authorization-Service-%E2%80%94-Context-Roles)
+* [Users](https://github.com/MediaMath/auth.go/wiki/Authorization-Service-%E2%80%94-Users)
+* [Policy Evaluation Rules](https://github.com/MediaMath/auth.go/wiki/Authorization-Service-%E2%80%94-Policy-Evaluation-Rules)
 * [Authorization Requests](https://github.com/MediaMath/auth.go/wiki/Authorization-Requests)
 * [Response Codes](https://github.com/MediaMath/auth.go/wiki/Response-Codes)
 
