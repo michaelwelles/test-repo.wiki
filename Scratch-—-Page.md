@@ -11,8 +11,7 @@ The basic components of the new service are:
 * **Roles** - collections of one or more policies. Users are assigned roles to give them the permissions defined in the role's policies
 
 
-Additional Documentatio:
-
+## Additional Documentation:
 
 * [Policies](https://github.com/MediaMath/auth.go/wiki/Policies)
 * [Context Roles](https://github.com/MediaMath/auth.go/wiki/Context-Roles)
@@ -20,3 +19,61 @@ Additional Documentatio:
 * [Policy Evaluation Rules](https://github.com/MediaMath/auth.go/wiki/Policy-Evaluation-Rules)
 * [Authorization Requests](https://github.com/MediaMath/auth.go/wiki/Authorization-Requests)
 * [Response Codes](https://github.com/MediaMath/auth.go/wiki/Response-Codes)
+
+## Example:
+
+Below is a sample of how the Authorization Service might be applied to Changes, the change/event-logging service.
+
+## Create a Policy
+
+**SAMPLE REQUEST:**
+
+     POST $API_BASE/authorization/v1.0/policies
+
+JSON formatted (`Content-Type: application/json`) POST body parameters:
+
+    {
+        "name": "PAO 4 Consume",
+        "description": "pao-t1db-x2-keryxp-4 Consume",
+        "service": "changes",
+        "resources": ["pao-t1db-x2-keryxp-4"],
+        "access": "allow",
+        "perms": ["consume"]
+    }
+
+Returns a policy_id
+
+---
+
+## Create a Role
+
+**SAMPLE REQUEST:**
+
+     POST $API_BASE/authorization/v1.0/roles
+
+JSON formatted (`Content-Type: application/json`) POST body parameters:
+
+    {
+        "role_description": "PAO 4 Admin",
+        "policies": ["68e56b51-dee0-49e3-bae7-c8f7a9d81c22","6c8d5f4e-aca2-4175-82d2-fcc90b98f659"]
+    }
+
+Returns a role_id
+
+---
+
+## Assign a Role to a User
+
+**SAMPLE REQUEST:**
+
+     POST $API_BASE/authorization/v1.0/users
+
+JSON formatted (`Content-Type: application/json`) POST body parameters:
+
+    {
+        "username": "3y8nkpzrhbb7e3dr8p8awp62",
+        "user_type": "mashery",
+        "roles": ["6cdfd79d-4a9b-4131-bd30-1a1c9f984b2f","507fc467-3759-403e-8d17-8d72ab35edec"]
+    }
+
+Returns a user_id
