@@ -1,21 +1,20 @@
-The Authorization Service is a new, policy-based approach to providing authorization for servicesin the T1 ecosystem that don't need to use the Adama authorization model.
+The Authorization Service is a new, policy-based approach to providing authorization for services in the T1 ecosystem that don't need to use the Adama authorization model.
 
 The basic components of the new service are:
 
-* **Services** (e.g., Changes) 
-* **Resources**
-* **Users** - need to be associated with existing authenticated users (e.g., in Adama) 
-* **Permissions** - are defined by the Service and not limited to CRUD
-* **Access** - `allow` or `deny`
-* **Policies** - define a set of permissions for one or more resources associated with a specific service
-* **Roles** - collections of one or more policies. Users are assigned roles to give them the permissions defined in the role's policies
-
+* **Service** - owner/manager of the resources.
+* **Resource** - entity for which access is being granted.
+* **Subject** - recipient of resource access. Needs to be associated with an existing authenticated subject (e.g., Adama user).
+* **Permission** - level of resource access. Defined by the service and not limited to CRUD.
+* **Access** - `allow` or `deny`.
+* **Policy** - defines a set of permissions for one or more resources associated with a specific service.
+* **Role** - a collection of one or more policies. Subjects are assigned roles to give them the permissions defined in the role's policies.
 
 ## Additional Documentation:
 
 * [Policies](https://github.com/MediaMath/auth.go/wiki/Authorization-Service-%E2%80%94-Policies)
 * [Roles](https://github.com/MediaMath/auth.go/wiki/Authorization-Service-%E2%80%94-Context-Roles)
-* [Users](https://github.com/MediaMath/auth.go/wiki/Authorization-Service-%E2%80%94-Users)
+* [Subjects](https://github.com/MediaMath/auth.go/wiki/Authorization-Service-%E2%80%94-Subjects)
 * [Policy Evaluation Rules](https://github.com/MediaMath/auth.go/wiki/Authorization-Service-%E2%80%94-Policy-Evaluation-Rules)
 * [Authorization Requests](https://github.com/MediaMath/auth.go/wiki/Authorization-Requests)
 * [Response Codes](https://github.com/MediaMath/auth.go/wiki/Response-Codes)
@@ -62,18 +61,18 @@ Returns a role_id
 
 ---
 
-### Assign a Role to a User
+### Assign a Role to a Subject
 
 **SAMPLE REQUEST:**
 
-     POST $API_BASE/authorization/v1.0/users
+     POST $API_BASE/authorization/v1.0/subjects
 
 JSON formatted (`Content-Type: application/json`) POST body parameters:
 
     {
-        "username": "3y8nkpzrhbb7e3dr8p8awp62",
-        "user_type": "mashery",
+        "subjectname": "3y8nkpzrhbb7e3dr8p8awp62",
+        "subject_type": "mashery",
         "roles": ["6cdfd79d-4a9b-4131-bd30-1a1c9f984b2f","507fc467-3759-403e-8d17-8d72ab35edec"]
     }
 
-Returns a user_id
+Returns a subject_id
