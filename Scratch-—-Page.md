@@ -1,78 +1,238 @@
-The Authorization Service is a new, policy-based approach to providing authorization for services in the T1 ecosystem that don't need to use the Adama authorization model.
+Auth Squad Roadmap - 2H 2016 DRAFT
+------
 
-The basic components of the new service are:
+| Technical Goal | Estimated Start | Estimated Delivery | Delivered |
+| ------------- |:-------------:|:-----:|:-----:|
+| **Authorization Service** - Finish Roll Out (MVP+) to Changes | Q2 | Q3 | |
+| **Authorization Service** - Add Scoping to Access Token | Q3 | Q3 | |
+| **Authorization Service** - Roll Out to DMP Team | Q3 | Q3 | |
+| **Authorization Service** - Develop Template for Future Roll-Outs | Q3 | Q4 | |
+| **Authorization Service** - Make Auth.go More Modular/Scalable | Q2 | Q3 | |
+| | | | |
+| **OAuth 2.0 Service** - Investigate Moving Adama to OAuth | Q3 | Q4 | |
+| | | | |
+| **User Service** - Adama Integration (/login route) | Q1 | Q3 | |
+| **User Service** - Start Moving User Data from Adama to User Service | Q3 | Q4 | |
+| | | | |
+| **Nataero** - Fully Functioning in QA | Q1 | Q1 | Q1 |
+| **Nataero** - Authorization Service Integration | Q1 | Q2 | |
+| **Nataero** - Deployed to Production | Q2 | Q2 | |
+| | | | |
+| **Strand Login Module** - (SAML + OAuth2) | Q1 | Q3 | |
 
-* **Service** - owner/manager of the resources.
-* **Resource** - entity for which access is being granted.
-* **Subject** - recipient of resource access. Needs to be associated with an existing authenticated subject (e.g., Adama user).
-* **Permission** - level of resource access. Defined by the service and not limited to CRUD.
-* **Access** - `allow` or `deny`.
-* **Policy** - defines a set of permissions for one or more resources associated with a specific service.
-* **Role** - a collection of one or more policies. Subjects are assigned roles to give them the permissions defined in the role's policies.
 
-## Additional Documentation:
+### Table of Contents
 
-* [Policies](https://github.com/MediaMath/auth.go/wiki/Authorization-Service-%E2%80%94-Policies)
-* [Roles](https://github.com/MediaMath/auth.go/wiki/Authorization-Service-%E2%80%94-Context-Roles)
-* [Subjects](https://github.com/MediaMath/auth.go/wiki/Authorization-Service-%E2%80%94-Subjects)
-* [Policy Evaluation Rules](https://github.com/MediaMath/auth.go/wiki/Authorization-Service-%E2%80%94-Policy-Evaluation-Rules)
-* [Authorization Requests](https://github.com/MediaMath/auth.go/wiki/Authorization-Requests)
-* [Response Codes](https://github.com/MediaMath/auth.go/wiki/Response-Codes)
+- [Auth.go](#authgo)
+- [Authorization Service](#authorization-service)
+- [OAuth 2.0 Service](#oauth-20-service-aka-janus)
+- [User Service](#user-service)
+- [Nataero](#nataero)
+- [Adama JSON Interface](#adama-json-interface)
+- [System Improvements](#system-improvements) 
+- [Skunk Works](#skunk-works)
 
-## Example:
+<hr>
 
-Below is a sample of how the Authorization Service might be applied to Changes, the change/event-logging service.
+##### Auth.go
 
-### Create a Policy
+Our entitlements service.
 
-**SAMPLE REQUEST:**
+###### Product Roadmap Alignment
 
-     POST $API_BASE/authorization/v1.0/policies
+* [PRODUCT-160][PRODUCT-160]: Expanded Authentication and Authorization Capabilities - Parent Ticket  
+Assignee: Michael Welles
+* [PRODUCT-183](https://issues.mediamath.com/browse/PRODUCT-183): Legacy Authentication & Authorization Improvements - Parent Ticket  
+Assignee: Michael Welles
 
-JSON formatted (`Content-Type: application/json`) POST body parameters:
+###### JIRA Epics
 
-    {
-        "name": "PAO 4 Consume",
-        "description": "pao-t1db-x2-keryxp-4 Consume",
-        "service": "changes",
-        "resources": ["pao-t1db-x2-keryxp-4"],
-        "access": "allow",
-        "perms": ["consume"]
-    }
+* [INFRA-513][INFRA-513]: Auth.go  
+Assignee: Wil Schobeiri
 
-Returns a policy_id
+###### Feature Set
 
----
+Authorized Entities V1:
+* A streamlined, fast, read-only version of the existing `/permissions` API route
+* Returns a list of all the organizations, agencies, and advertisers to which a specific user is associated
 
-### Create a Role
+Authorized Entities New Features:
+* returns user's type, role, and scope
+* adds filtering
+* returns all users associated with a specific organization, agency, or advertiser
 
-**SAMPLE REQUEST:**
+###### Adoption Goals
 
-     POST $API_BASE/authorization/v1.0/roles
+* Rolled out to internal teams that could use the performance benefit
 
-JSON formatted (`Content-Type: application/json`) POST body parameters:
+###### References
 
-    {
-        "role_description": "PAO 4 Admin",
-        "policies": ["68e56b51-dee0-49e3-bae7-c8f7a9d81c22","6c8d5f4e-aca2-4175-82d2-fcc90b98f659"]
-    }
+* https://github.com/MediaMath/auth.go/wiki/Authorized-Entities
+<hr>
 
-Returns a role_id
+##### Authorization Service
 
----
+We are building a new Policy-Based Authorization service that will allow developers to set up their own authorization model by creating policies and roles that define a user's authorization relationship to service resources.
 
-### Assign a Role to a Subject
+###### Product Roadmap Alignment
 
-**SAMPLE REQUEST:**
+* [PRODUCT-160][PRODUCT-160]: Expanded Authentication and Authorization Capabilities - Parent Ticket  
+Assignee: Michael Welles
 
-     POST $API_BASE/authorization/v1.0/subjects
+###### JIRA Epics
 
-JSON formatted (`Content-Type: application/json`) POST body parameters:
+* [INFRA-1010][INFRA-1010]: New Policy-Based Authorization Service  
+Assignee: Michael Welles
 
-    {
-        "subjectname": "3y8nkpzrhbb7e3dr8p8awp62",
-        "subject_type": "mashery",
-        "roles": ["6cdfd79d-4a9b-4131-bd30-1a1c9f984b2f","507fc467-3759-403e-8d17-8d72ab35edec"]
-    }
+###### Feature Set
 
-Returns a subject_id
+* Policies define a set of permissions for a service's resources
+* Context Roles are collections of policies
+* Users can be assigned roles that define their level of authorization for specific resources
+* Service includes API calls for creating policies, roles, groups, and user assignments and for querying policy information
+
+###### Adoption Goals
+
+* The OAuth 2.0 Service would use this to support scoping
+* Adama (single route somewhere) could use this
+* Mashery key/secret validation, this may be just be for client/secret OAuth token
+
+###### References
+
+* http://www.cs.utexas.edu/~wcook/Drafts/2003/PolicyBasedAuth2003.pdf
+* https://github.com/ory-am/ladon
+* http://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html
+* https://github.com/MediaMath/auth.go/wiki/Authorization-Service-Documentation
+<hr>
+
+##### OAuth 2.0 Service (a.k.a. Janus)
+
+Continue to refine and improve the service.
+
+###### Product Roadmap Alignment
+
+* [PRODUCT-162][PRODUCT-162]: Third Party Authorizations (OAuth 2.0) via API  
+Assignee: Kathryn Chen
+* [PRODUCT-160][PRODUCT-160]: Expanded Authentication and Authorization Capabilities - Parent Ticket  
+Assignee: Michael Welles
+
+###### JIRA Epic
+
+* [INFRA-501][INFRA-501]: OAuth Build Out  
+Assignee: Wil Schobeiri
+
+###### Feature Set
+
+* Add scoping via the Authorization Service
+* Improve front-end interactions, i.e., allow session tokens
+* Add third-party application management for users
+
+###### References
+
+* https://api.slack.com/docs/oauth-scopes
+
+<hr>
+
+##### User Service
+
+The user service supports authentication, token generation, and basic user management.
+
+###### Product Roadmap Alignment
+
+* [PRODUCT-182][PRODUCT-182]: Identity Federation for Enterprise Client SSO  
+Assignee: Michael Welles
+
+###### JIRA Epic
+
+* [INFRA-874][INFRA-874]: SAML 2.0 
+Assignee: Michael Welles
+* [INFRA-501][INFRA-501]: OAuth Build Out  
+Assignee: Wil Schobeiri
+
+###### Feature Set
+
+* SAML2 Support with Auth0
+* User Authentication
+* Basic user management
+
+###### Adoption Goals
+
+* /login route in Adama will use this service
+* OAuth2 is using
+* SAML2 Authentication will be supported
+* Non-Adama services will use the user service instead of Adama to authenticate users/validate session cookies
+
+<hr>
+
+##### Nataero
+
+Nataero is a fast query service. A lightweight, high-speed, read-only version of Adama.
+
+###### Product Roadmap Alignment
+
+* [PRODUCT-252][PRODUCT-252]: Entity Aggregation and Query Service  
+Assignee: Roland Crosby
+
+###### JIRA Epic
+
+* [INFRA-822](https://issues.mediamath.com/browse/INFRA-822): New Entity Query Functionality  
+Assignee: Roland Crosby
+
+###### Feature Set
+
+* Support expressive query documents
+* Provide metadata for discoverability of queryable objects and properties
+* Eventually, integrate with an entity aggregation service (like Falcor, Relay/GraphQL, etc.) to allow users to query and join entities across MediaMath APIs/services
+
+###### Adoption Goals
+
+* Deployed to production
+* Integrated with user/authorization services
+
+<hr>
+
+##### Adama JSON Interface
+
+Our squad developed the JSON output layer in Adama. We will continue to support this component and fix defects as needed.
+
+###### Product Roadmap Alignment
+
+* [PRODUCT-152][PRODUCT-152]: JSON API Support in v2 of Execution & Management APIs (Adama)  
+Assignee: Roland Crosby
+
+###### Adoption Goals
+
+* Consumed by T1 SDKs provided by Developer Relations
+* In the distant future, deprecate Adama XML output in favor of JSON
+
+<hr>
+
+##### System Improvements
+
+* Finish the SLA for authorization, OAuth 2.0, and user service
+* Create a lighter weight user_permissions stored procedure
+* Put back a memcache caching layer in front of the get_user_permissions_by stored procedure
+* Use DBIx::Connector for connection caching
+* Dockerize/or strategize hybrid data center/aws env for services.
+* Enable all services to be deployed via Terraform and be hitless
+* Every service will be 100% continuously deployed.
+
+<hr>
+
+##### Skunk Works
+
+This is a list of ideas and services that are just initial thoughts an improvements
+
+* Authorization Proxy Service
+* JWT Token Generation
+* Open source Postgres OSIN driver
+
+[PRODUCT-152]: https://issues.mediamath.com/browse/PRODUCT-152
+[PRODUCT-160]: https://issues.mediamath.com/browse/PRODUCT-160
+[PRODUCT-162]: https://issues.mediamath.com/browse/PRODUCT-162
+[PRODUCT-182]: https://issues.mediamath.com/browse/PRODUCT-182
+[PRODUCT-252]: https://issues.mediamath.com/browse/PRODUCT-252
+[INFRA-501]: https://issues.mediamath.com/browse/INFRA-501
+[INFRA-513]: https://issues.mediamath.com/browse/INFRA-513
+[INFRA-874]: https://issues.mediamath.com/browse/INFRA-874
+[INFRA-1010]: https://issues.mediamath.com/browse/INFRA-1010
