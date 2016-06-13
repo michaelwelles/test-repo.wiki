@@ -3,7 +3,7 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 Epics
 ------
 
-| Technical Goal | Estimated Start | Estimated Delivery | Delivered |
+| Technical Goal | Est. Start | Est. End | Delivered |
 | ------------- |:-------------:|:-----:|:-----:|
 | **Authorization Service** - Make Auth.go More Modular/Scalable | Q2 | Q3 | |
 | **Authorization Service** - Finish Roll Out (MVP+) to Changes | Q2 | Q3 | |
