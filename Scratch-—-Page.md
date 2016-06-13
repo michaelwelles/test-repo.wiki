@@ -106,7 +106,7 @@ Assignee: Wil Schobeiri
 
 ###### Feature Set
 
-* Authorization framework that enables third party applications/services to access user-specific protected resources without storing the user’s username and password
+* OAuth 2.0 authorization framework that enables third party applications/services to access user-specific protected resources without storing the user’s username and password
 * Micro-service written in Go
 * Includes support for scoping via the Authorization Service
 
@@ -120,36 +120,90 @@ Assignee: Wil Schobeiri
 
 ##### User Service (a.k.a. Login Service)
 
-The user service supports authentication, token generation, and basic user management.
+A service that takes over authentication and basic user management from Adama.
 
 ###### Product Roadmap Alignment
 
-* [PRODUCT-182][PRODUCT-182]: Identity Federation for Enterprise Client SSO  
+* [PRODUCT-160][PRODUCT-160]: Expanded Authentication and Authorization Capabilities - Parent Ticket  
 Assignee: Michael Welles
 
 ###### JIRA Epic
 
-* [INFRA-874][INFRA-874]: SAML 2.0 
+* [INFRA-1371][INFRA-1371]: Adama - Modularization / Decomposition 
 Assignee: Michael Welles
-* [INFRA-501][INFRA-501]: OAuth Build Out  
-Assignee: Wil Schobeiri
 
 ###### Feature Set
 
-* SAML2 Support with Auth0
-* User Authentication
+* Micro-service written in Go
+* User authentication
 * Basic user management
 
 ###### Adoption Goals
 
-* /login route in Adama will use this service
-* OAuth2 is using
-* SAML2 Authentication will be supported
-* Non-Adama services will use the user service instead of Adama to authenticate users/validate session cookies
+* Adama will use this service for /login route in Adama
+* Supports OAuth 2.0 and SAML authentication
+* Non-Adama services will use this service instead of Adama to authenticate users and validate session cookies
 
 ###### References
 
 * https://github.com/MediaMath/login
+
+<hr>
+
+##### Strand Login Module
+
+The Adama Squad will take over the front-end code responsible for the Login-related pages in T1
+
+###### Product Roadmap Alignment
+
+* (TBD)
+
+###### JIRA Epic
+
+* (TBD)
+
+###### Feature Set
+
+* Will support for SAML and OAuth 2.0
+* May include additional security requirements (e.g., lock-out)
+
+###### Adoption Goals
+
+* Login pages will support all authentication uses cases
+
+###### References
+
+* (TBD)
+
+<hr>
+
+##### Adama Capacity, Performance, Latency
+
+Updates to improve Adama's performance and reliability
+
+###### Product Roadmap Alignment
+
+* [PRODUCT-469][PRODUCT-469]: 2016 Q2 Adama Stability & Performance Improvements
+
+###### JIRA Epics
+
+* (TBD)
+
+###### Updates
+
+* Deploy user_permissions stored procedure
+* Put back a memcached caching layer in front of the get_user_permissions_by stored procedure
+* Use DBIx::Connector for connection caching
+* Dockerize services for easy deployment on AWS
+* Document SLAs for Authorization, OAuth 2.0, and User services
+
+###### Adoption Goals
+
+* Roll out to Adama by EOY 2016
+
+###### References
+
+* (TBD)
 
 <hr>
 
@@ -180,21 +234,6 @@ Assignee: Roland Crosby
 
 <hr>
 
-##### Adama JSON Interface
-
-Our squad developed the JSON output layer in Adama. We will continue to support this component and fix defects as needed.
-
-###### Product Roadmap Alignment
-
-* [PRODUCT-152][PRODUCT-152]: JSON API Support in v2 of Execution & Management APIs (Adama)  
-Assignee: Roland Crosby
-
-###### Adoption Goals
-
-* Consumed by T1 SDKs provided by Developer Relations
-* In the distant future, deprecate Adama XML output in favor of JSON
-
-<hr>
 
 ##### System Improvements
 
