@@ -32,6 +32,16 @@ Epics
 | - Take Over Management of T1 Login Pages | Q3 | Q3 | |
 | - Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
 | - Add Additional Security Requirements | Q3 | Q4 | |
+| - Use GraphQL to Improve Search and Queries | Q4 | Q4 | |
+| | | | |
+| **Adama Continuous Integration/Deployment** |
+| - Publish Integration Test Best Practices | Q3 | Q3 | |
+| - Fully Automate Adama Deployment | Q3 | Q4 | |
+| | | | |
+| **Adama Decomposition** |
+| - Publish Micro-Service Best Practices for Decomposing | Q3 | Q4 | |
+| - Develop Standard for Cross-Service Communication | Q4 | Q4 | |
+
 ### Table of Contents
 
 - [Auth.go](#authgo)
