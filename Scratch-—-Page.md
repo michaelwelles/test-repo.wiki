@@ -21,12 +21,13 @@ Epics
 | **Strand Login Module** - Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
 | **Strand Login Module** - Add Additional Security Requirements | Q3 | Q4 | |
 | | | | |
-| **Adama Capacity, Performance, Latency** - Flattened Permission Table to Production | Q3 | Q3 | |
-| **Adama Capacity, Performance, Latency** - Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
-| **Adama Capacity, Performance, Latency** - Add Additional Security Requirements | Q3 | Q4 | |
-| **Adama Capacity, Performance, Latency** - Take Over Management of T1 Login Pages | Q3 | Q3 | |
-| **Adama Capacity, Performance, Latency** - Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
-| **Adama Capacity, Performance, Latency** - Add Additional Security Requirements | Q3 | Q4 | |
+| **Adama Capacity, Performance, Latency** |
+| + Flattened Permission Table to Production | Q3 | Q3 | |
+| + Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
+| + Add Additional Security Requirements | Q3 | Q4 | |
+| + Take Over Management of T1 Login Pages | Q3 | Q3 | |
+| + Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
+| + Add Additional Security Requirements | Q3 | Q4 | |
 ### Table of Contents
 
 - [Auth.go](#authgo)
