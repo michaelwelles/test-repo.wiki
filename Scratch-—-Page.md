@@ -207,6 +207,37 @@ Updates to improve Adama's performance and reliability
 
 <hr>
 
+##### Adama Continuous Integration/Deployment
+
+Allows developers to deploy to Production whenever they want, so they can make small, incremental improvements that can be easily rolled back instead of complex releases.    automated integration testing
+
+###### Product Roadmap Alignment
+
+* (TBD)
+
+###### JIRA Epic
+
+* [INFRA-1371][INFRA-1371]: Adama - Modularization / Decomposition 
+Assignee: Michael Welles
+
+###### Feature Set
+
+* Micro-service written in Go
+* User authentication
+* Basic user management
+
+###### Adoption Goals
+
+* Adama will use this service for /login route in Adama
+* Supports OAuth 2.0 and SAML authentication
+* Non-Adama services will use this service instead of Adama to authenticate users and validate session cookies
+
+###### References
+
+* https://github.com/MediaMath/login
+
+<hr>
+
 ##### Nataero
 
 Nataero is a fast query service. A lightweight, high-speed, read-only version of Adama.
