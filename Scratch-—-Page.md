@@ -5,29 +5,33 @@ Epics
 
 | Technical Goal | Est. Start | Est. End | Delivered |
 | ------------- |:-------------:|:-----:|:-----:|
-| **Authorization Service** - Make Auth.go More Modular/Scalable | Q2 | Q3 | |
-| **Authorization Service** - Finish Roll Out (MVP+) to Changes | Q2 | Q3 | |
-| **Authorization Service** - Add Scoping to Access Token | Q3 | Q3 | |
-| **Authorization Service** - Roll Out to DMP Team | Q3 | Q3 | |
-| **Authorization Service** - Develop Template for Future Roll-Outs | Q3 | Q4 | |
-| **Authorization Service** - Resurrect and Integrate Entity Service | Q3 | Q4 | |
+| **Authorization Service** |
+| - Make Auth.go More Modular/Scalable | Q2 | Q3 | |
+| - Finish Roll Out (MVP+) to Changes | Q2 | Q3 | |
+| - Add Scoping to Access Token | Q3 | Q3 | |
+| - Roll Out to DMP Team | Q3 | Q3 | |
+| - Develop Template for Future Roll-Outs | Q3 | Q4 | |
+| - Resurrect and Integrate Entity Service | Q3 | Q4 | |
 | | | | |
-| **OAuth 2.0 Service** - Investigate Moving Adama to OAuth and Deprecating Sessions | Q3 | Q4 | |
+| **OAuth 2.0 Service** |
+| - Investigate Moving Adama to OAuth and Deprecating Sessions | Q3 | Q4 | |
 | | | | |
-| **User Service** - Adama Integration (/login route) | Q1 | Q3 | |
-| **User Service** - Start Moving User Data from Adama to User Service | Q3 | Q4 | |
+| **User Service** |
+| - Adama Integration (/login route) | Q1 | Q3 | |
+| - Start Moving User Data from Adama to User Service | Q3 | Q4 | |
 | | | | |
-| **Strand Login Module** - Take Over Management of T1 Login Pages | Q3 | Q3 | |
-| **Strand Login Module** - Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
-| **Strand Login Module** - Add Additional Security Requirements | Q3 | Q4 | |
+| **Strand Login Module** |
+| - Take Over Management of T1 Login Pages | Q3 | Q3 | |
+| - Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
+| - Add Additional Security Requirements | Q3 | Q4 | |
 | | | | |
 | **Adama Capacity, Performance, Latency** |
-| + Flattened Permission Table to Production | Q3 | Q3 | |
-| + Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
-| + Add Additional Security Requirements | Q3 | Q4 | |
-| + Take Over Management of T1 Login Pages | Q3 | Q3 | |
-| + Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
-| + Add Additional Security Requirements | Q3 | Q4 | |
+| - Flattened Permission Table to Production | Q3 | Q3 | |
+| - Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
+| - Add Additional Security Requirements | Q3 | Q4 | |
+| - Take Over Management of T1 Login Pages | Q3 | Q3 | |
+| - Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
+| - Add Additional Security Requirements | Q3 | Q4 | |
 ### Table of Contents
 
 - [Auth.go](#authgo)
