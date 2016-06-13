@@ -77,7 +77,7 @@ Assignee: Michael Welles
 
 ###### Adoption Goals
 
-* Roll this out, in parrallel with the The OAuth 2.0 Service, to Changes and DMP Team
+* Roll this out, in parallel with the The OAuth 2.0 Service, to Changes and DMP Team
 * Develop template for future roll-outs
 
 ###### References
@@ -90,7 +90,7 @@ Assignee: Michael Welles
 
 ##### OAuth 2.0 Service (a.k.a. Janus)
 
-Continue to refine and improve the service.
+For 2H 2016, the plan is to make incremental changes to the existing OAuth service and investigate how to move Adama authentication over to OAuth.
 
 ###### Product Roadmap Alignment
 
@@ -106,17 +106,19 @@ Assignee: Wil Schobeiri
 
 ###### Feature Set
 
-* Add scoping via the Authorization Service
-* Improve front-end interactions, i.e., allow session tokens
-* Add third-party application management for users
+* Authorization framework that enables third party applications/services to access user-specific protected resources without storing the user’s username and password
+* Micro-service written in Go
+* Includes support for scoping via the Authorization Service
 
 ###### References
 
+* https://github.com/MediaMath/janus
+* https://developer.mediamath.com/docs/read/terminalone_api_overview/Authentication#oauth2-authentication
 * https://api.slack.com/docs/oauth-scopes
 
 <hr>
 
-##### User Service
+##### User Service (a.k.a. Login Service)
 
 The user service supports authentication, token generation, and basic user management.
 
@@ -144,6 +146,10 @@ Assignee: Wil Schobeiri
 * OAuth2 is using
 * SAML2 Authentication will be supported
 * Non-Adama services will use the user service instead of Adama to authenticate users/validate session cookies
+
+###### References
+
+* https://github.com/MediaMath/login
 
 <hr>
 
