@@ -1,6 +1,5 @@
 Auth Squad Roadmap - 2H 2016 DRAFT
 
-Epics
 ------
 
 | Technical Goal | Est. Start | Est. End | Delivered |
@@ -44,7 +43,6 @@ Epics
 
 ### Table of Contents
 
-- [Auth.go](#authgo)
 - [Authorization Service](#authorization-service)
 - [OAuth 2.0 Service](#oauth-20-service-aka-janus)
 - [User Service](#user-service)
@@ -55,43 +53,7 @@ Epics
 
 <hr>
 
-##### Auth.go
-
-Our entitlements service.
-
-###### Product Roadmap Alignment
-
-* [PRODUCT-160][PRODUCT-160]: Expanded Authentication and Authorization Capabilities - Parent Ticket  
-Assignee: Michael Welles
-* [PRODUCT-183](https://issues.mediamath.com/browse/PRODUCT-183): Legacy Authentication & Authorization Improvements - Parent Ticket  
-Assignee: Michael Welles
-
-###### JIRA Epics
-
-* [INFRA-513][INFRA-513]: Auth.go  
-Assignee: Wil Schobeiri
-
-###### Feature Set
-
-Authorized Entities V1:
-* A streamlined, fast, read-only version of the existing `/permissions` API route
-* Returns a list of all the organizations, agencies, and advertisers to which a specific user is associated
-
-Authorized Entities New Features:
-* returns user's type, role, and scope
-* adds filtering
-* returns all users associated with a specific organization, agency, or advertiser
-
-###### Adoption Goals
-
-* Rolled out to internal teams that could use the performance benefit
-
-###### References
-
-* https://github.com/MediaMath/auth.go/wiki/Authorized-Entities
-<hr>
-
-##### Authorization Service
+##### Authorization Service (a.k.a. Auth.go)
 
 We are building a new Policy-Based Authorization service that will allow developers to set up their own authorization model by creating policies and roles that define a user's authorization relationship to service resources.
 
@@ -111,12 +73,12 @@ Assignee: Michael Welles
 * Context Roles are collections of policies
 * Users can be assigned roles that define their level of authorization for specific resources
 * Service includes API calls for creating policies, roles, groups, and user assignments and for querying policy information
+* Authorization rules are included in Access Tokens
 
 ###### Adoption Goals
 
-* The OAuth 2.0 Service would use this to support scoping
-* Adama (single route somewhere) could use this
-* Mashery key/secret validation, this may be just be for client/secret OAuth token
+* Roll this out, in parrallel with the The OAuth 2.0 Service, to Changes and DMP Team
+* Develop template for future roll-outs
 
 ###### References
 
