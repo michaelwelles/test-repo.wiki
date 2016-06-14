@@ -6,13 +6,13 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 | ------------- |:-------------:|:-----:|:-----:|
 | **Authorization Service** |
 | - Make Auth.go More Modular/Scalable ([PRODUCT-555](PRODUCT-555)) | Q2 | Q3 | |
-| - Add Scoping to Access Token ([PRODUCT-556](PRODUCT-556)) | Q3 | Q3 | |
+| - Add Scoping to Access Token ([PRODUCT-556](PRODUCT-556)) | Q2 | Q3 | |
+| - Research Using Entity Service for Adama DB Access ([INFRA-1457](INFRA-1457)) | Q3 | Q3 | |
 | - Roll Out to DMP Team ([PRODUCT-556](PRODUCT-556)) | Q3 | Q4 | |
-| - Develop Template for Future Roll-Outs | Q3 | Q4 | |
-| - Resurrect and Integrate Entity Service | Q3 | Q4 | |
+| - Develop Best Practices for Future Roll-Outs ([INFRA-1456](INFRA-1456)) | Q3 | Q4 | |
 | | | | |
 | **OAuth 2.0 Service** |
-| - Investigate Moving Adama to OAuth and Deprecating Sessions | Q3 | Q4 | |
+| - Research Moving Adama to OAuth and Deprecating Sessions | Q3 | Q3 | |
 | | | | |
 | **User Service** |
 | - Adama Integration (/login route) | Q1 | Q3 | |
