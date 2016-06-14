@@ -2,7 +2,7 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 
 ------
 
-| Technical Goal | Est. Start | Est. End | Delivered |
+| Technical Goal | Est. Start | Est. End | Done |
 | ------------- |:-------------:|:-----:|:-----:|
 | **Authorization Service** |
 | - Make Auth.go More Modular/Scalable ([INFRA-1371](https://issues.mediamath.com/browse/INFRA-1371)) | Q2 | Q3 | |
