@@ -5,7 +5,7 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 | Technical Goal | Est. Start | Est. End | Delivered |
 | ------------- |:-------------:|:-----:|:-----:|
 | **Authorization Service** |
-| - Make Auth.go More Modular/Scalable | Q2 | Q3 | |
+| - [Make Auth.go More Modular/Scalable](https://issues.mediamath.com/browse/INFRA-1371) | Q2 | Q3 | |
 | - Finish Roll Out (MVP+) to Changes | Q2 | Q3 | |
 | - Add Scoping to Access Token | Q3 | Q3 | |
 | - Roll Out to DMP Team | Q3 | Q3 | |
