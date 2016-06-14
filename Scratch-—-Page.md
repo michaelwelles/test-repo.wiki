@@ -2,44 +2,44 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 
 ------
 
-| Technical Goal | JIRA Epic | Est. Start | Est. End | Delivered |
-| -------------- |:---------:|:----------:|:--------:|:---------:|
+| Technical Goal | Est. Start | Est. End | Delivered |
+| ------------- |:-------------:|:-----:|:-----:|
 | **Authorization Service** |
-| - Make Auth.go More Modular/Scalable | [PRODUCT-391][PRODUCT-160] | Q2 | Q3 | |
-| - Finish Roll Out (MVP+) to Changes | [PRODUCT-1234] | Q2 | Q3 | |
-| - Add Scoping to Access Token | [PRODUCT-1234] | Q3 | Q3 | |
-| - Roll Out to DMP Team | [PRODUCT-1234] | Q3 | Q3 | |
-| - Develop Template for Future Roll-Outs | [PRODUCT-1234] | Q3 | Q4 | |
-| - Resurrect and Integrate Entity Service | [PRODUCT-1234] | Q3 | Q4 | |
-| | | | | |
+| - Make Auth.go More Modular/Scalable | Q2 | Q3 | |
+| - Finish Roll Out (MVP+) to Changes | Q2 | Q3 | |
+| - Add Scoping to Access Token | Q3 | Q3 | |
+| - Roll Out to DMP Team | Q3 | Q3 | |
+| - Develop Template for Future Roll-Outs | Q3 | Q4 | |
+| - Resurrect and Integrate Entity Service | Q3 | Q4 | |
+| | | | |
 | **OAuth 2.0 Service** |
-| - Investigate Moving Adama to OAuth and Deprecating Sessions | [PRODUCT-1234] | Q3 | Q4 | |
-| | | | | |
+| - Investigate Moving Adama to OAuth and Deprecating Sessions | Q3 | Q4 | |
+| | | | |
 | **User Service** |
-| - Adama Integration (/login route) | [PRODUCT-1234] | Q1 | Q3 | |
-| - Start Moving User Data from Adama to User Service | [PRODUCT-1234] | Q3 | Q4 | |
-| | | | | |
+| - Adama Integration (/login route) | Q1 | Q3 | |
+| - Start Moving User Data from Adama to User Service | Q3 | Q4 | |
+| | | | |
 | **Strand Login Module** |
-| - Take Over Management of T1 Login Pages | [PRODUCT-1234] | Q3 | Q3 | |
-| - Add Support for SAML + OAuth 2.0 | [PRODUCT-1234] | Q3 | Q4 | |
-| - Add Additional Security Requirements | [PRODUCT-1234] | Q3 | Q4 | |
-| | | | | |
+| - Take Over Management of T1 Login Pages | Q3 | Q3 | |
+| - Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
+| - Add Additional Security Requirements | Q3 | Q4 | |
+| | | | |
 | **Adama Capacity, Performance, Latency** |
-| - Flattened Permission Table to Production | [PRODUCT-1234] | Q3 | Q3 | |
-| - Add Support for SAML + OAuth 2.0 | [PRODUCT-1234] | Q3 | Q4 | |
-| - Add Additional Security Requirements | [PRODUCT-1234] | Q3 | Q4 | |
-| - Take Over Management of T1 Login Pages | [PRODUCT-1234] | Q3 | Q3 | |
-| - Add Support for SAML + OAuth 2.0 | [PRODUCT-1234] | Q3 | Q4 | |
-| - Add Additional Security Requirements | [PRODUCT-1234] | Q3 | Q4 | |
-| - Use GraphQL to Improve Search and Queries | [PRODUCT-1234] | Q4 | Q4 | |
-| | | | | |
+| - Flattened Permission Table to Production | Q3 | Q3 | |
+| - Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
+| - Add Additional Security Requirements | Q3 | Q4 | |
+| - Take Over Management of T1 Login Pages | Q3 | Q3 | |
+| - Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
+| - Add Additional Security Requirements | Q3 | Q4 | |
+| - Use GraphQL to Improve Search and Queries | Q4 | Q4 | |
+| | | | |
 | **Adama Continuous Integration/Deployment** |
-| - Publish Integration Test Best Practices | [PRODUCT-1234] | Q3 | Q3 | |
-| - Fully Automate Adama Deployment | [PRODUCT-1234] | Q3 | Q4 | |
-| | | | | |
+| - Publish Integration Test Best Practices | Q3 | Q3 | |
+| - Fully Automate Adama Deployment | Q3 | Q4 | |
+| | | | |
 | **Adama Decomposition** |
-| - Publish Micro-Service Best Practices for Decomposing | [PRODUCT-1234] | Q3 | Q4 | |
-| - Develop Standard for Cross-Service Communication | [PRODUCT-1234] | Q4 | Q4 | |
+| - Publish Micro-Service Best Practices for Decomposing | Q3 | Q4 | |
+| - Develop Standard for Cross-Service Communication | Q4 | Q4 | |
 
 ### Table of Contents
 
