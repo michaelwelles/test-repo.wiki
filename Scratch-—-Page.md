@@ -21,18 +21,30 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 | - Move Adama User Data Management to User Service - Phase 1 (TBD) | Q4 | Q4 | |
 | | | | |
 | **Strand Login Module** |
-| - Take Over Management of T1 Login Pages | Q3 | Q3 | |
-| - Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
-| - Add Additional Security Requirements | Q3 | Q4 | |
+| - Take Over Management of T1 Login Pages ([PRODUCT-556](PRODUCT-556)) | Q3 | Q3 | |
+| - Add Support for SAML + OAuth 2.0 ([PRODUCT-556](PRODUCT-556)) | Q3 | Q4 | |
+| - Add Additional Security Requirements ([PRODUCT-556](PRODUCT-556)) | Q3 | Q4 | |
 | | | | |
 | **Adama Capacity, Performance, Latency** |
 | - Flattened Permission Table to Production | Q3 | Q3 | |
-| - Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
-| - Add Additional Security Requirements | Q3 | Q4 | |
+| - Connection Pooling | Q3 | Q4 | |
+| - Connection Caching | Q3 | Q4 | |
 | - Take Over Management of T1 Login Pages | Q3 | Q3 | |
 | - Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
 | - Add Additional Security Requirements | Q3 | Q4 | |
 | - Use GraphQL to Improve Search and Queries | Q4 | Q4 | |
+
+- connection pooling
+- connection caching
+- memcached user permissions
+- slave utilization for reads
+
+Set up connection pooling for Adama master db
+Turn on and canary client-side connection caching in Production
+Turn on Jenkins integration tests
+Make a target in the make file to run integration tests locally
+Deploy end-to-end monitoring so we can track latency across Adama
+
 | | | | |
 | **Adama Continuous Integration/Deployment** |
 | - Publish Integration Test Best Practices | Q3 | Q3 | |
