@@ -12,11 +12,13 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 | - Develop Best Practices for Future Roll-Outs ([INFRA-1456](INFRA-1456)) | Q3 | Q4 | |
 | | | | |
 | **OAuth 2.0 Service** |
-| - Research Moving Adama to OAuth and Deprecating Sessions | Q3 | Q3 | |
+| - Research Moving Adama to OAuth ([INFRA-1458](INFRA-1458)) | Q3 | Q3 | |
+| - Move Adama to OAuth - Phase 1 (TBD) | Q4 | Q4 | |
 | | | | |
 | **User Service** |
-| - Adama Integration (/login route) | Q1 | Q3 | |
-| - Start Moving User Data from Adama to User Service | Q3 | Q4 | |
+| - Replace Adama's /login route with User Service ([INFRA-1417](INFRA-1417))  | Q1 | Q3 | |
+| - Research Moving User Data Management from Adama to User Service ([INFRA-1459](INFRA-1459)) | Q3 | Q3 | |
+| - Move Adama User Data Management to User Service - Phase 1 (TBD) | Q4 | Q4 | |
 | | | | |
 | **Strand Login Module** |
 | - Take Over Management of T1 Login Pages | Q3 | Q3 | |
