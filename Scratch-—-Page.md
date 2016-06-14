@@ -5,10 +5,9 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 | Technical Goal | Est. Start | Est. End | Done |
 | ------------- |:-------------:|:-----:|:-----:|
 | **Authorization Service** |
-| - Make Auth.go More Modular/Scalable ([INFRA-1371](https://issues.mediamath.com/browse/INFRA-1371)) | Q2 | Q3 | |
-| - Finish Roll Out (MVP+) to Changes | Q2 | Q3 | |
-| - Add Scoping to Access Token | Q3 | Q3 | |
-| - Roll Out to DMP Team | Q3 | Q3 | |
+| - Make Auth.go More Modular/Scalable ([PRODUCT-555](PRODUCT-555)) | Q2 | Q3 | |
+| - Add Scoping to Access Token ([PRODUCT-556](PRODUCT-556)) | Q3 | Q3 | |
+| - Roll Out to DMP Team ([PRODUCT-556](PRODUCT-556)) | Q3 | Q4 | |
 | - Develop Template for Future Roll-Outs | Q3 | Q4 | |
 | - Resurrect and Integrate Entity Service | Q3 | Q4 | |
 | | | | |
