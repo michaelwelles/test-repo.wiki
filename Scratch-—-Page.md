@@ -5,7 +5,7 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 | Technical Goal | JIRA Epic | Est. Start | Est. End | Delivered |
 | -------------- |:---------:|:----------:|:--------:|:---------:|
 | **Authorization Service** |
-| - Make Auth.go More Modular/Scalable | [PRODUCT-1234] | Q2 | Q3 | |
+| - Make Auth.go More Modular/Scalable | [PRODUCT-391][PRODUCT-160] | Q2 | Q3 | |
 | - Finish Roll Out (MVP+) to Changes | [PRODUCT-1234] | Q2 | Q3 | |
 | - Add Scoping to Access Token | [PRODUCT-1234] | Q3 | Q3 | |
 | - Roll Out to DMP Team | [PRODUCT-1234] | Q3 | Q3 | |
