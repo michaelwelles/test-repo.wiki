@@ -4,14 +4,14 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 
 | Technical Goal | Est. Start | Est. End | Done |
 | ------------- |:-------------:|:-----:|:-----:|
-| **Authorization Service** |
+| **Authorization Service** ([INFRA-1010](INFRA-1010))|
 | - Make Auth.go More Modular/Scalable ([PRODUCT-555](PRODUCT-555)) | Q2 | Q3 | |
 | - Add Scoping to Access Token ([PRODUCT-556](PRODUCT-556)) | Q2 | Q3 | |
 | - Research Using Entity Service for Adama DB Access ([INFRA-1457](INFRA-1457)) | Q3 | Q3 | |
 | - Roll Out to DMP Team ([PRODUCT-556](PRODUCT-556)) | Q3 | Q4 | |
 | - Develop Best Practices for Future Roll-Outs ([INFRA-1456](INFRA-1456)) | Q3 | Q4 | |
 | | | | |
-| **OAuth 2.0 Service** |
+| **OAuth 2.0 Service** ([INFRA-501](INFRA-501))|
 | - Move Nemo to OAuth Service ([PRODUCT-564](PRODUCT-564)) | Q3 | Q3 | |
 | - Research Moving Adama to OAuth Service ([INFRA-1458](INFRA-1458)) | Q3 | Q3 | |
 | - Move Adama to OAuth Service - Phase 1 (TBD) | Q4 | Q4 | |
@@ -27,30 +27,25 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 | - Add Support for SAML + OAuth 2.0 ([PRODUCT-556](PRODUCT-556)) | Q3 | Q4 | |
 | - Add Additional Security Requirements ([PRODUCT-556](PRODUCT-556)) | Q3 | Q4 | |
 | | | | |
-| **Adama Capacity, Performance, Latency** |
+| **Adama Capacity, Performance, Latency** ([PRODUCT-558](PRODUCT-558)) |
 | - Deploy Flattened Permissions Table to Production ([INFRA-1426](INFRA-1426)) | Q2 | Q3 | |
 | - Turn on Connection Pooling in Production ([INFRA-1460](INFRA-1460)) | Q3 | Q3 | |
 | - Turn on Connection Caching in Production ([INFRA-1461](INFRA-1461)) | Q3 | Q3 | |
 | - Turn on Memcached for User Permissions in Production ([INFRA-1462](INFRA-1462))  | Q3 | Q3 | |
-| - slave utilization for reads | Q3 | Q3 | |
-| - Use GraphQL to Improve Search and Queries | Q4 | Q4 | |
+| - Improve Adama Slave Server Utilization for Reads ([INFRA-1360](INFRA-1360)) | Q3 | Q3 | |
+| - Use GraphQL to Improve Search and Queries ([INFRA-1464](INFRA-1464)) | Q4 | Q4 | |
 
-
-- memcached user permissions
-- slave utilization for reads
-
-Turn on Jenkins integration tests
 Make a target in the make file to run integration tests locally
-Deploy end-to-end monitoring so we can track latency across Adama
 
 | | | | |
-| **Adama Continuous Integration/Deployment** |
+| **Adama Continuous Integration/Deployment**  ([INFRA-1353](INFRA-1353)) |
+| - Turn on Jenkins Integration Tests | Q3 | Q3 | |
+| - Publish Integration Test Best Practices | Q3 | Q3 | |
 | - Publish Integration Test Best Practices | Q3 | Q3 | |
 | - Fully Automate Adama Deployment | Q3 | Q4 | |
 | | | | |
-| **Adama Decomposition** |
-| - Publish Micro-Service Best Practices for Decomposing | Q3 | Q4 | |
-| - Develop Standard for Cross-Service Communication | Q4 | Q4 | |
+| **Adama Decomposition** ([INFRA-1371](INFRA-1371)) |
+| - Publish Micro-Service Best Practices for Decomposing (TBD) | Q3 | Q4 | |
 
 ### Table of Contents
 
