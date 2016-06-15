@@ -4,38 +4,38 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 
 | Technical Goal | Est. Start | Est. End | Done |
 | ------------- |:-------------:|:-----:|:-----:|
-| **Authorization Service** ([INFRA-1010](INFRA-1010))|
-| - Make Auth.go More Modular/Scalable ([PRODUCT-555](PRODUCT-555)) | Q2 | Q3 | |
-| - Add Scoping to Access Token ([PRODUCT-556](PRODUCT-556)) | Q2 | Q3 | |
-| - Research Using Entity Service for Adama DB Access ([INFRA-1457](INFRA-1457)) | Q3 | Q3 | |
-| - Roll Out to DMP Team ([PRODUCT-556](PRODUCT-556)) | Q3 | Q4 | |
-| - Develop Best Practices for Future Roll-Outs ([INFRA-1456](INFRA-1456)) | Q3 | Q4 | |
+| **Authorization Service** ([INFRA-1010](https://issues.mediamath.com/browse/INFRA-1010))|
+| - Make Auth.go More Modular/Scalable ([PRODUCT-555](https://issues.mediamath.com/browse/PRODUCT-555)) | Q2 | Q3 | |
+| - Add Scoping to Access Token ([PRODUCT-556](https://issues.mediamath.com/browse/PRODUCT-556)) | Q2 | Q3 | |
+| - Research Using Entity Service for Adama DB Access ([INFRA-1457](https://issues.mediamath.com/browse/INFRA-1457)) | Q3 | Q3 | |
+| - Roll Out to DMP Team ([PRODUCT-556](https://issues.mediamath.com/browse/PRODUCT-556)) | Q3 | Q4 | |
+| - Develop Best Practices for Future Roll-Outs ([INFRA-1456](https://issues.mediamath.com/browse/INFRA-1456)) | Q3 | Q4 | |
 | | | | |
-| **OAuth 2.0 Service** ([INFRA-501](INFRA-501))|
-| - Move Nemo to OAuth Service ([PRODUCT-564](PRODUCT-564)) | Q3 | Q3 | |
-| - Research Moving Adama to OAuth Service ([INFRA-1458](INFRA-1458)) | Q3 | Q3 | |
+| **OAuth 2.0 Service** ([INFRA-501](https://issues.mediamath.com/browse/INFRA-501))|
+| - Move Nemo to OAuth Service ([PRODUCT-564](https://issues.mediamath.com/browse/PRODUCT-564)) | Q3 | Q3 | |
+| - Research Moving Adama to OAuth Service ([INFRA-1458](https://issues.mediamath.com/browse/INFRA-1458)) | Q3 | Q3 | |
 | - Move Adama to OAuth Service - Phase 1 (TBD) | Q4 | Q4 | |
 | | | | |
 | **User Service** |
-| - Replace Adama's /login route with User Service ([INFRA-1417](INFRA-1417)) | Q1 | Q3 | |
-| - Research Moving User Data Management from Adama to User Service ([INFRA-1459](INFRA-1459)) | Q3 | Q3 | |
+| - Replace Adama's /login route with User Service ([INFRA-1417](https://issues.mediamath.com/browse/INFRA-1417)) | Q1 | Q3 | |
+| - Research Moving User Data Management from Adama to User Service ([INFRA-1459](https://issues.mediamath.com/browse/INFRA-1459)) | Q3 | Q3 | |
 | - Move Adama User Data Management to User Service - Phase 1 (TBD) | Q4 | Q4 | |
 | | | | |
 | **Strand Login Module** |
-| - Take Over Management of T1 Login Pages ([PRODUCT-556](PRODUCT-556)) | Q3 | Q3 | |
-| - Update OAuth Credentials Grant/Revoke Screens ([PRODUCT-564](PRODUCT-564)) | Q3 | Q4 | |
-| - Add Support for SAML + OAuth 2.0 ([PRODUCT-556](PRODUCT-556)) | Q3 | Q4 | |
-| - Add Additional Security Requirements ([PRODUCT-556](PRODUCT-556)) | Q3 | Q4 | |
+| - Take Over Management of T1 Login Pages ([PRODUCT-556](https://issues.mediamath.com/browse/PRODUCT-556)) | Q3 | Q3 | |
+| - Update OAuth Credentials Grant/Revoke Screens ([PRODUCT-564](https://issues.mediamath.com/browse/PRODUCT-564)) | Q3 | Q4 | |
+| - Add Support for SAML + OAuth 2.0 ([PRODUCT-556](https://issues.mediamath.com/browse/PRODUCT-556)) | Q3 | Q4 | |
+| - Add Additional Security Requirements ([PRODUCT-556](https://issues.mediamath.com/browse/PRODUCT-556)) | Q3 | Q4 | |
 | | | | |
-| **Adama Capacity, Performance, Latency** ([PRODUCT-558](PRODUCT-558)) |
-| - Deploy Flattened Permissions Table to Production ([INFRA-1426](INFRA-1426)) | Q2 | Q3 | |
-| - Turn on Connection Pooling in Production ([INFRA-1460](INFRA-1460)) | Q3 | Q3 | |
-| - Turn on Connection Caching in Production ([INFRA-1461](INFRA-1461)) | Q3 | Q3 | |
-| - Turn on Memcached for User Permissions in Production ([INFRA-1462](INFRA-1462))  | Q3 | Q3 | |
-| - Improve Adama Slave Server Utilization for Reads ([INFRA-1360](INFRA-1360)) | Q3 | Q3 | |
-| - Use GraphQL to Improve Search and Queries ([INFRA-1464](INFRA-1464)) | Q4 | Q4 | |
+| **Adama Capacity, Performance, Latency** ([PRODUCT-558](https://issues.mediamath.com/browse/PRODUCT-558)) |
+| - Deploy Flattened Permissions Table to Production ([INFRA-1426](https://issues.mediamath.com/browse/INFRA-1426)) | Q2 | Q3 | |
+| - Turn on Connection Pooling in Production ([INFRA-1460](https://issues.mediamath.com/browse/INFRA-1460)) | Q3 | Q3 | |
+| - Turn on Connection Caching in Production ([INFRA-1461](https://issues.mediamath.com/browse/INFRA-1461)) | Q3 | Q3 | |
+| - Turn on Memcached for User Permissions in Production ([INFRA-1462](https://issues.mediamath.com/browse/INFRA-1462))  | Q3 | Q3 | |
+| - Improve Adama Slave Server Utilization for Reads ([INFRA-1360](https://issues.mediamath.com/browse/INFRA-1360)) | Q3 | Q3 | |
+| - Use GraphQL to Improve Search and Queries ([INFRA-1464](https://issues.mediamath.com/browse/INFRA-1464)) | Q4 | Q4 | |
 | | | | |
-| **Adama Continuous Integration/Deployment**  ([INFRA-1353](INFRA-1353)) |
+| **Adama Continuous Integration/Deployment**  ([INFRA-1353](https://issues.mediamath.com/browse/INFRA-1353)) |
 | - Turn on Jenkins Integration Tests (TBD) | Q3 | Q3 | |
 | - Publish Integration Test Best Practices (TBD) | Q3 | Q3 | |
 | - Fully Automate Adama Deployment (TBD) | Q3 | Q4 | |
@@ -59,7 +59,7 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 
 We are building a new Policy-Based Authorization service that will allow developers to set up their own authorization model by creating policies and roles that define a user's authorization relationship to service resources.
 
-###### Product Roadmap Alignment
+###### Product Roadmap Epics
 
 * [PRODUCT-160][PRODUCT-160]: Expanded Authentication and Authorization Capabilities - Parent Ticket  
 Assignee: Michael Welles
