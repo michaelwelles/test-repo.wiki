@@ -12,8 +12,9 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 | - Develop Best Practices for Future Roll-Outs ([INFRA-1456](INFRA-1456)) | Q3 | Q4 | |
 | | | | |
 | **OAuth 2.0 Service** |
-| - Research Moving Adama to OAuth ([INFRA-1458](INFRA-1458)) | Q3 | Q3 | |
-| - Move Adama to OAuth - Phase 1 (TBD) | Q4 | Q4 | |
+| - Move Nemo to OAuth Service ([PRODUCT-564](PRODUCT-564)) | Q3 | Q3 | |
+| - Research Moving Adama to OAuth Service ([INFRA-1458](INFRA-1458)) | Q3 | Q3 | |
+| - Move Adama to OAuth Service - Phase 1 (TBD) | Q4 | Q4 | |
 | | | | |
 | **User Service** |
 | - Replace Adama's /login route with User Service ([INFRA-1417](INFRA-1417)) | Q1 | Q3 | |
@@ -22,24 +23,22 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 | | | | |
 | **Strand Login Module** |
 | - Take Over Management of T1 Login Pages ([PRODUCT-556](PRODUCT-556)) | Q3 | Q3 | |
+| - Update OAuth Credentials Grant/Revoke Screens ([PRODUCT-564](PRODUCT-564)) | Q3 | Q4 | |
 | - Add Support for SAML + OAuth 2.0 ([PRODUCT-556](PRODUCT-556)) | Q3 | Q4 | |
 | - Add Additional Security Requirements ([PRODUCT-556](PRODUCT-556)) | Q3 | Q4 | |
 | | | | |
 | **Adama Capacity, Performance, Latency** |
 | - Deploy Flattened Permissions Table to Production ([INFRA-1426](INFRA-1426)) | Q2 | Q3 | |
-| - Turn Connection Pooling on in Production ([INFRA-1460](INFRA-1460)) | Q3 | Q3 | |
-| - Turn Connection Caching on in Production ([INFRA-1461](INFRA-1461)) | Q3 | Q3 | |
-| - memcached user permissions | Q3 | Q3 | |
+| - Turn on Connection Pooling in Production ([INFRA-1460](INFRA-1460)) | Q3 | Q3 | |
+| - Turn on Connection Caching in Production ([INFRA-1461](INFRA-1461)) | Q3 | Q3 | |
+| - Turn on Memcached for User Permissions in Production ([INFRA-1462](INFRA-1462))  | Q3 | Q3 | |
 | - slave utilization for reads | Q3 | Q3 | |
 | - Use GraphQL to Improve Search and Queries | Q4 | Q4 | |
 
-- connection pooling
-- connection caching
+
 - memcached user permissions
 - slave utilization for reads
 
-Set up connection pooling for Adama master db
-Turn on and canary client-side connection caching in Production
 Turn on Jenkins integration tests
 Make a target in the make file to run integration tests locally
 Deploy end-to-end monitoring so we can track latency across Adama
