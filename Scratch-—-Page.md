@@ -16,7 +16,7 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 | - Move Adama to OAuth - Phase 1 (TBD) | Q4 | Q4 | |
 | | | | |
 | **User Service** |
-| - Replace Adama's /login route with User Service ([INFRA-1417](INFRA-1417))  | Q1 | Q3 | |
+| - Replace Adama's /login route with User Service ([INFRA-1417](INFRA-1417)) | Q1 | Q3 | |
 | - Research Moving User Data Management from Adama to User Service ([INFRA-1459](INFRA-1459)) | Q3 | Q3 | |
 | - Move Adama User Data Management to User Service - Phase 1 (TBD) | Q4 | Q4 | |
 | | | | |
@@ -26,12 +26,11 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 | - Add Additional Security Requirements ([PRODUCT-556](PRODUCT-556)) | Q3 | Q4 | |
 | | | | |
 | **Adama Capacity, Performance, Latency** |
-| - Flattened Permission Table to Production | Q3 | Q3 | |
-| - Connection Pooling | Q3 | Q4 | |
-| - Connection Caching | Q3 | Q4 | |
-| - Take Over Management of T1 Login Pages | Q3 | Q3 | |
-| - Add Support for SAML + OAuth 2.0 | Q3 | Q4 | |
-| - Add Additional Security Requirements | Q3 | Q4 | |
+| - Deploy Flattened Permissions Table to Production ([INFRA-1426](INFRA-1426)) | Q2 | Q3 | |
+| - Turn Connection Pooling on in Production ([INFRA-1460](INFRA-1460)) | Q3 | Q3 | |
+| - Turn Connection Caching on in Production ([INFRA-1461](INFRA-1461)) | Q3 | Q3 | |
+| - memcached user permissions | Q3 | Q3 | |
+| - slave utilization for reads | Q3 | Q3 | |
 | - Use GraphQL to Improve Search and Queries | Q4 | Q4 | |
 
 - connection pooling
