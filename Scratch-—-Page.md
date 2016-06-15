@@ -34,22 +34,18 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 | - Turn on Memcached for User Permissions in Production ([INFRA-1462](INFRA-1462))  | Q3 | Q3 | |
 | - Improve Adama Slave Server Utilization for Reads ([INFRA-1360](INFRA-1360)) | Q3 | Q3 | |
 | - Use GraphQL to Improve Search and Queries ([INFRA-1464](INFRA-1464)) | Q4 | Q4 | |
-
-Make a target in the make file to run integration tests locally
-
 | | | | |
 | **Adama Continuous Integration/Deployment**  ([INFRA-1353](INFRA-1353)) |
-| - Turn on Jenkins Integration Tests | Q3 | Q3 | |
-| - Publish Integration Test Best Practices | Q3 | Q3 | |
-| - Publish Integration Test Best Practices | Q3 | Q3 | |
-| - Fully Automate Adama Deployment | Q3 | Q4 | |
+| - Turn on Jenkins Integration Tests (TBD) | Q3 | Q3 | |
+| - Publish Integration Test Best Practices (TBD) | Q3 | Q3 | |
+| - Fully Automate Adama Deployment (TBD) | Q3 | Q4 | |
 | | | | |
 | **Adama Decomposition** ([INFRA-1371](INFRA-1371)) |
 | - Publish Micro-Service Best Practices for Decomposing (TBD) | Q3 | Q4 | |
 
 ### Table of Contents
 
-- [Authorization Service](#authorization-service)
+- [Authorization Service](#authorization-service-aka-authgo)
 - [OAuth 2.0 Service](#oauth-20-service-aka-janus)
 - [User Service](#user-service)
 - [Nataero](#nataero)
