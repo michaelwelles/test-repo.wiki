@@ -1,6 +1,6 @@
-Auth Squad Roadmap - 2H 2016 DRAFT
+Auth Squad Roadmap - 2H 2016
 
-------
+Listed below are the epics and stories that represent the Adama Squad's roadmap for the second half of 2016.
 
 | Technical Goal | Est. Start | Est. End | Done |
 | ------------- |:-------------:|:-----:|:-----:|
@@ -37,8 +37,8 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 | | | | |
 | **Adama Continuous Integration/Deployment**  ([INFRA-1353](https://issues.mediamath.com/browse/INFRA-1353)) |
 | - Turn on Jenkins Integration Tests (TBD) | Q3 | Q3 | |
-| - Publish Integration Test Best Practices (TBD) | Q3 | Q3 | |
-| - Fully Automate Adama Deployment (TBD) | Q3 | Q4 | |
+| - Publish Integration Testing Best Practices (TBD) | Q3 | Q3 | |
+| - Fully Automate Adama Deployment (TBD) | Q3 | Q3 | |
 | | | | |
 | **Adama Decomposition** ([INFRA-1371](INFRA-1371)) |
 | - Publish Micro-Service Best Practices for Decomposing (TBD) | Q3 | Q4 | |
@@ -47,11 +47,10 @@ Auth Squad Roadmap - 2H 2016 DRAFT
 
 - [Authorization Service](#authorization-service-aka-authgo)
 - [OAuth 2.0 Service](#oauth-20-service-aka-janus)
-- [User Service](#user-service)
-- [Nataero](#nataero)
-- [Adama JSON Interface](#adama-json-interface)
-- [System Improvements](#system-improvements) 
-- [Skunk Works](#skunk-works)
+- [User Service](#user-service-aka-login-service)
+- [Strand Login Module](#strand-login-module)
+- [Adama Capacity, Performance, and Latency](#adama-capacity-performance-latency) 
+- [Adama Continuous Integration/Deployment](#adama-continuous-integrationdeployment)
 
 <hr>
 
@@ -175,17 +174,19 @@ Assignee: Michael Welles
 
 <hr>
 
-##### Adama Capacity, Performance, Latency
+##### Adama Capacity, Performance, and Latency
 
 Updates to improve Adama's performance and reliability
 
 ###### Product Roadmap Alignment
 
 * [PRODUCT-558](https://issues.mediamath.com/browse/PRODUCT-558): 2016 Q3 Adama Stability & Performance Improvements
+Assignee: Michael Welles
 
 ###### IPS JIRA Epic
 
 * [INFRA-1352](https://issues.mediamath.com/browse/INFRA-1352): Adama Capacity, Stability, and Performance Improvements
+Assignee: Michael Welles
 
 
 <hr>
@@ -200,6 +201,6 @@ Allows developers to deploy to Production whenever they want, so they can make s
 
 ###### IPS JIRA Epic
 
-* [INFRA-1353](https://issues.mediamath.com/browse/INFRA-1353): Adama - Continuous Integration and Deployment 
+* [INFRA-1353](https://issues.mediamath.com/browse/INFRA-1353): Adama - Continuous Integration and Deployment
 Assignee: Michael Welles
 
