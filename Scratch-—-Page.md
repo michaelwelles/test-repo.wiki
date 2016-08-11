@@ -41,16 +41,20 @@ Get the Authorization Service ready for adoption by the Changes/Plex team. Suppo
  
 ### Prepare Authorization Service for Integration with DMP Team
 (PRODUCT-556)
-Work with the DMP team so their service can use the Authorization Service to deliver access beyond the context of a specific user.
+Work with the DMP team so the Authorization Service meets their requirements for delivering access beyond the context of a specific user.
  
 ### Start Moving User Management Out of Adama
 (PRODUCT-574, INFRA-1417, INFRA-1459)
-Begin replacing Adama’s management of user data with standalone services, and migrate the user tables out of Adama and to a dedicated data store.
+Begin replacing Adama’s management of user data and sessions with standalone services, and migrate parts of the user tables out of Adama and to a dedicated data store.
  
 ### Update Strand Login Module
 (PRODUCT-557)
 Update login pages so they use our User, OAuth, and Authorization services instead of Adama for authentication. Implement a uniform login process that can support a variety of authentication protocols (e.g., OAuth and SAML).
- 
+
+### Develop Adama Decomposition Guidelines
+([INFRA-1709](https://issues.mediamath.com/browse/INFRA-1709))
+Develop, document, and evangelize standards and tools for decomposing Adama into microservices.
+
 ***
  
 ## Enable Continuous Integration / Deployment (INFRA-1353)
@@ -61,9 +65,9 @@ Allow developers to automatically deploy to Production whenever they want, so th
 Support continuous integration/deployment for Adama and manage a tighter control on DB changes, by making the deployment process for the T1DB independent from the regular Adama deployment.
  
 ### Set Up Suite of Python Integration Tests
-(INFRA-1684, INFRA-1685)
-Get the full suite of Python integration tests running against Master and kick-off these tests with every commit to Master.
+(INFRA-1684, INFRA-1685) 
+Enable the full suite of Python integration tests to run against Master and kick-off these tests with every commit to Master.
  
-### Fully Automate Adama Deploys
+### Set Up Fully Automated Deploys for Adama
 (INFRA-1686)
-Automate Adama deployment after a commit to the Master branch.
+Put in place thAutomate Adama deployment after a commit to the Master branch.
