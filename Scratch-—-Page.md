@@ -31,9 +31,9 @@ HTTP Response: `200 OK`
        "advertiser_id": ["463501","65537","83542","93962"],
        "agency_id": ["20172","38265","63991"],
        "organization_id": ["108587"],
-       "type": "AGENCY",
        "role": "MANAGER",
-       "scope": "SELECT"
+       "scope": "SELECT",
+       "type": "AGENCY"
   },
   "meta": {
       "status": "ok"
