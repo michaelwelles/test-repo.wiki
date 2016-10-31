@@ -4,6 +4,283 @@ The **Authorized Entities** API endpoint is a streamlined, fast, read-only versi
 
 Note: the endpoint doesn't return any flags/settings associated with the user (e.g., `edit_campaigns`) or with the associated organizations, agencies, or advertisers (e.g., `dmp_enabled`).
 
+
+### Validating a Token
+When given an `access_token` and `access_secret`, this route can validate the token and return the associated `entity_id`.
+
+**REQUEST:**
+
+    POST $API_BASE/ident
+
+**PARAMETERS:**
+
+Include the following parameters as `application/json` form data:
+* `access_token`
+* `access_secret`
+
+---
+
+**SAMPLE SUCCESS RESPONSE:**
+
+HTTP Response: `200 OK`
+```
+{
+  "data": {
+       "entity_id": "5",
+       "entity_type": "campaign"
+  },
+  "meta": {
+      "status": "ok"
+  }
+}
+```
+
+
+    m.Get("/entitlement", EntitlementGetHandler)
+    m.Delete("/entitlement", EntitlementDeleteHandler) //GET params, not POST body payload.
+    m.Post("/entitlement", EntitlementPostHandler)
+
+
+### Validating a Token
+When given an `access_token` and `access_secret`, this route can validate the token and return the associated `entity_id`.
+
+**REQUEST:**
+
+    POST $API_BASE/ident
+
+**PARAMETERS:**
+
+Include the following parameters as `application/json` form data:
+* `access_token`
+* `access_secret`
+
+---
+
+**SAMPLE SUCCESS RESPONSE:**
+
+HTTP Response: `200 OK`
+```
+{
+  "data": {
+       "entity_id": "5",
+       "entity_type": "campaign"
+  },
+  "meta": {
+      "status": "ok"
+  }
+}
+```
+
+
+
+
+
+
+
+**SAMPLE SUCCESS RESPONSE:**
+
+HTTP Response: `200 OK`
+```
+{
+  "data": {
+       "advertiser_id": ["463501","65537","83542","93962"],
+       "agency_id": ["20172","38265","63991"],
+       "organization_id": ["108587"],
+       "role": "MANAGER",
+       "scope": "SELECT",
+       "type": "AGENCY"
+  },
+  "meta": {
+      "status": "ok"
+  }
+}
+```
+
+**Note:** this route returns all the entities _**directly**_ associated with a user (i.e., existing as entries in the `user_organizations`, `user_agencies`, or `user_advertisers` database tables) as well as any entities _**indirectly**_ associated with that user (e.g., as the parent organization and agency of a directly-associated advertiser). 
+
+
+
+
+POST /ident 
+	Arguments:
+		- access_token (STRING)
+		- access_secret (STRING)
+	Responses:
+		- 200: {"entity_id": INT, "entity_type_id": INT}
+		- 401: {"error": "Not found"}
+
+
+The Authorization Service's `/authorized` endpoint returns `true` if a subject (e.g., a user) has a specific permission for a resource managed by a service.
+
+     GET $API_BASE/authorization/v1.0/authorized?service=[service_id]&subject=[subject_id]&resource=[resource_id]&perm=[perm]
+
+**PARAMETERS:**
+
+| Field  | Description | Allowed Values | Required ? |
+| ------ | ----------- | -------------- | :--------: |
+| `service` | service name or id | String (max 255 characters) | yes |
+| `subject` | subject seeking access to resource | String (max 255 characters) | yes |
+| `resource` | authorized resource | String (max 255 characters) | yes |
+| `perm` | specific access permission | String (max 50 characters) | yes |
+
+
+**SAMPLE REQUEST:**
+
+     GET $API_BASE/authorization/v1.0/authorized?service=changes&subject=62832&resource=2d9011ed-202b-4b55-a468-58253fe8ae6a&perm=read
+
+**SAMPLE SUCCESS RESPONSE:**
+
+HTTP Response: `200 OK`
+
+    {
+        "authorized": true
+    }
+
+
+
+
+
+----
+
+## API Documentation
+
+```
+POST /ident 
+	Arguments:
+		- access_token (STRING)
+		- access_secret (STRING)
+	Responses:
+		- 200: {"entity_id": INT, "entity_type_id": INT}
+		- 401: {"error": "Not found"}
+
+GET /entitlement?subject_id=INT&subject_type_id=INT&object_id=INT&object_type_id=INT
+	Responses:
+		- 200: {"permission_level": $INTEGER_FLAG}
+		- 401: {"error": "Not found"}
+
+GET /entitlement?user_id=INT&object_id=INT&object_type_id=INT
+	Responses:
+		- 200: {"permission_level": $INTEGER_FLAG}
+		- 401: {"error": "Not found"}
+
+GET /expect_entitlement?user_id=INT&object_id=INT&object_type_id=INT&permission_level=FLAG_STRING - expected_flag=INT where INT is 2^x, and if it exists, the response is simply true/false. This should be faster, because we get to break when we've found a single match instead of continuing through.
+	RESPONSE:
+		- 200: {"entitled": true}
+		- 404: {"entitled": false}
+
+POST /entitlement
+	Arguments:
+		- access_token for auth (STRING)
+		- access_secret for auth (STRING)
+
+		- subject_id INT
+		- subject_type STRING
+		- object_id INT
+		- object_type STRING
+
+		- permission_level STRING
+		
+		
+	Responses:
+		- 200: {"entity_id": INT, "entity_type_id": INT}
+		- 401: {"error": "Not found"}
+
+GET /authorized_entities?user_id=INT&adama_token=STRING
+    Arguments:
+        - adama_token
+        - user_id
+        - debug_flag
+
+    Responses:
+        - 200: {"advertiser_id":[INT...],"agency_id":[INT...],"organization_id":[INT...]}
+        - 400: {"error": "adama_token is required"}
+        - 401: {"error": "This T1 Session doesn't exist."}
+        - 401: {"error": "T1 session user \"<UserID>\" may not access requested user id \"<UserID>\"."}
+        - 404: {"error": "This User doesn't exist."}
+        - 500: {"error": "<error description>"}
+```
+
+
+    m.Post("/ident", IdentHandler)
+
+pass in the access token / secret - fields from
+authorized token =
+authenticate token , associated with entity_id and type -
+apps team - a app type
+
+thing that’s trying to make the changes - for Deals we created a service entity type
+they would get entity_type Deals Microservice
+
+whatever is trying to make the change
+
+only need to call this if they want to know entity id and type
+need to call this so they know what entity id and type
+validate that they have a correct token and secret
+
+they could also just try and make a call and see if it gets revoked
+
+    m.Get("/entitlement", EntitlementGetHandler)
+    m.Delete("/entitlement", EntitlementDeleteHandler) //GET params, not POST body payload.
+    m.Post("/entitlement", EntitlementPostHandler)
+
+11:42
+entitlement between two things
+subject - thing that is being granted permission
+object - things that subject is being given access to
+
+it does know about users and the org tree
+
+subject_type - should be coming from the entity services
+define what’s
+
+11:47
+Entity service -
+
+/entities
+
+https://github.com/MediaMath/entities/blob/master/entities.json
+
+permission level is the kind of grant write, read - Auth.go
+
+after 3:30 -
+
+    m.Get("/entities", EntitiesGetHandler)
+
+    m.Get("/entitled", EntitledGetHandler)
+
+    m.Get("/authorized_entities", AuthorizedEntitiesGetHandler)
+    m.Get("/authorized_entities/(?P<entity_type>(organization|agency|advertiser))/(?P<entity_id>[\\d]+)/users", AuthorizedEntitiesUsersGetHandler)
+
+    m.Get("/healthcheck", HealthcheckGetHandler)
+
+    m.Get("/slowroute", slowRouteHandler)
+
+    m.Post("/v1.0/authorizations/policies", protected, PostAuthorizationPolicies)
+    m.Get("/v1.0/authorizations/policies", protected, GetAuthorizationPolicies)
+    m.Get("/v1.0/authorizations/policies/:id", protected, GetAuthorizationPolicy)
+    m.Delete("/v1.0/authorizations/policies/:id", protected, DeleteAuthorizationPolicy)
+
+    m.Post("/v1.0/authorizations/roles", protected, PostAuthorizationRoles)
+    m.Get("/v1.0/authorizations/roles", protected, GetAuthorizationRoles)
+    m.Get("/v1.0/authorizations/roles/:id", protected, GetAuthorizationRole)
+    m.Delete("/v1.0/authorizations/roles/:id", protected, DeleteAuthorizationRole)
+
+    m.Get("/v1.0/authorizations/subjects/:id", protected, GetAuthorizationUser)
+    m.Post("/v1.0/authorizations/subjects", protected, PostAuthorizationUsers)
+    m.Put("/v1.0/authorizations/subjects", protected, PutAuthorizationUsers)
+    m.Get("/v1.0/authorizations/subjects", protected, GetAuthorizationUsers)
+
+    m.Delete("/v1.0/authorizations/subjects/:id", protected, DeleteAuthorizationUser)
+    m.Delete("/v1.0/authorizations/subjects/:userid/roles/:roleid", protected, DeleteAuthorizationUserRole)
+
+    m.Get("/v1.0/authorized", protected, GetAuthorize)
+
+    m.Get("/authorized_entities", AuthorizedEntitiesGetHandler)
+    m.Get("/authorized_entities/(?P<entity_type>(organization|agency|advertiser))/(?P<entity_id>[\\d]+)/users", AuthorizedEntitiesUsersGetHandler)
+
+
+
+
 ----
 
 ### Requesting a List of a User's Authorized Entities
