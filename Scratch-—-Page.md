@@ -41,16 +41,44 @@ HTTP Response: `200 OK`
     m.Post("/entitlement", EntitlementPostHandler)
 
 
-### Validating a Token
+### Entitlements
 When given an `access_token` and `access_secret`, this route can validate the token and return the associated `entity_id`.
+
+can define the entitlements between a subject and the objects
+
 
 **REQUEST:**
 
-    POST $API_BASE/ident
+    POST $API_BASE/entitlement
 
 **PARAMETERS:**
 
 Include the following parameters as `application/json` form data:
+**PARAMETERS:**
+
+| Field  | Description | Allowed Values | Required ? |
+| ------ | ----------- | -------------- | :--------: |
+| `access_token` | service name or id | String | yes |
+| `access_secret` | subject seeking access to resource | String | yes |
+| `service` | service name or id | String (max 255 characters) | yes |
+| `subject` | subject seeking access to resource | String (max 255 characters) | yes |
+| `resource` | authorized resource | String (max 255 characters) | yes |
+| `perm` | specific access permission | String (max 50 characters) | yes |
+
+
+
+INSERT INTO permission_level (common_name, permission_flag, description) VALUES ('read', 1, 'read access');
+INSERT INTO permission_level (common_name, permission_flag, description) VALUES ('edit', 2, 'edit access');
+INSERT INTO permission_level (common_name, permission_flag, description) VALUES ('create', 4, 'create access');
+INSERT INTO permission_level (common_name, permission_flag, description) VALUES ('delete', 8, 'delete access');
+INSERT INTO permission_level (common_name, permission_flag, description) VALUES ('grant_entitlement', 16, 'access to create an entitlement');
+INSERT INTO permission_level (common_name, permission_flag, description) VALUES ('revoke_entitlement', 32, 'access to revoke an entitlement');
+INSERT INTO permission_level (common_name, permission_flag, description) VALUES ('list', 64, 'An item can show up in a list');
+
+
+
+
+
 * `access_token`
 * `access_secret`
 
