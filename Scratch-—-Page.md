@@ -41,10 +41,10 @@ HTTP Response: `200 OK`
     m.Post("/entitlement", EntitlementPostHandler)
 
 
-### Entitlements
+## Entitlements
 The `/entitlement` route can be used to assign and retrieve entitlements for subjects (e.g., strategies) that are granted specific permissions (e.g., read) to objects (e.g., supply sources).
 
-## Creating an Entitlement
+### Creating an Entitlement
 
 **REQUEST:**
 
@@ -65,28 +65,32 @@ Include the following parameters as `application/json` form data:
 | `permission_level` | specific access permission | String | yes |
 
 Notes:
-* Existing permission levels are: `read`, `edit`, `edit access`, `create`, `create access`, `delete`, `delete access`, `grant_entitlement`, `access to create an entitlement`, `revoke_entitlement`, `access to revoke an entitlement`, `list`
+* Existing permission levels are: `read`, `edit`, `edit access`, `create`, `create access`, `delete`, `delete access`, `grant_entitlement`, `access to create an entitlement`, `revoke_entitlement`, `access to revoke an entitlement`, and `list`
 * Existing entity types can be found [here](https://github.com/MediaMath/entities/blob/master/entities.json).
 
 ---
 
 **SAMPLE REQUEST:**
 
+     GET $API_BASE/entitlement?subject_id=:[subject_id]&subject_type_id=:[subject_type_id]&object_id=:[object_id]&object_type_id=:[object_type_id]
+
 JSON formatted (`Content-Type: application/json`) POST body parameters:
 
     {
-        "name": "Affiperf Campaign Admin",
-        "description": "Admin access to Affiperf campaign logs",
-        "service": "changes",
-        "resources": ["ewr-t1db-x2-keryxp-4","ewr-t1db-x2-keryxp-5"],
+        "access_token": "441c8e5a9286f76c9cfd47dab94cd7d1a6edde0f",
+        "access_secret": "Admin access to Affiperf campaign logs",
+        "subject_id": "Affiperf Campaign Admin",
+        "subject_type_id": "Admin access to Affiperf campaign logs",
+        "object_id": "changes",
+        "object_type_id": ["ewr-t1db-x2-keryxp-4","ewr-t1db-x2-keryxp-5"],
         "access": "allow",
-        "perms": ["consume","publish"]
+        "permission_level": "read"
     }
 
 ---
 **SAMPLE SUCCESS RESPONSE:**
 
-HTTP Response: `201 Created`
+HTTP Response: `200 Created`
 
     {
         "data": {
@@ -99,47 +103,29 @@ HTTP Response: `201 Created`
     }
 ---
 
-**SAMPLE SUCCESS RESPONSE:**
-
-HTTP Response: `200 OK`
-```
-{
-  "data": {
-       "entity_id": "5",
-       "entity_type": "campaign"
-  },
-  "meta": {
-      "status": "ok"
-  }
-}
-```
-
-**SAMPLE SUCCESS RESPONSE:**
-
-HTTP Response: `200 OK`
-```
-{
-  "data": {
-       "advertiser_id": ["463501","65537","83542","93962"],
-       "agency_id": ["20172","38265","63991"],
-       "organization_id": ["108587"],
-       "role": "MANAGER",
-       "scope": "SELECT",
-       "type": "AGENCY"
-  },
-  "meta": {
-      "status": "ok"
-  }
-}
-```
-
-++++++
-
-## Retrieving an Entitlement
+### Retrieving an Entitlement
 
 **REQUEST:**
 
      GET $API_BASE/entitlement?subject_id=:[subject_id]&subject_type_id=:[subject_type_id]&object_id=:[object_id]&object_type_id=:[object_type_id]
+
+**PARAMETERS:**
+
+Include the following parameters as `application/json` form data:
+
+| Field  | Description | Allowed Values | Required ? |
+| ------ | ----------- | -------------- | :--------: |
+| `access_token` | Adama access token | String | yes |
+| `access_secret` | Adama access secret | String | yes |
+| `subject_id` | entity's id number | Integer | yes |
+| `subject_type` | type of entity | String | yes |
+| `object_id` | entity's id number | Integer | yes |
+| `object_type` | type of entity | String | yes |
+
+**SAMPLE REQUEST:**
+
+     GET $API_BASE/authorization/v1.0/authorized?service=changes&subject=62832&resource=2d9011ed-202b-4b55-a468-58253fe8ae6a&perm=read
+
 
 **SAMPLE RESPONSE:**
 
@@ -147,7 +133,7 @@ HTTP Response: `200 OK`
 
     {
         "data": {
-            "permission_level": ["consume","publish"]
+            "permission_level": ["read","write"]
         },
         "meta": {
             "status": "success"
