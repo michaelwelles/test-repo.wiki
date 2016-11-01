@@ -42,11 +42,9 @@ HTTP Response: `200 OK`
 
 
 ### Entitlements
-The `/entitlement` route can be used to assign and retrieve entitlements for subjects (e.g., strategies) that are granted permissions to objects (e.g., supply sources).
+The `/entitlement` route can be used to assign and retrieve entitlements for subjects (e.g., strategies) that are granted specific permissions (e.g., read) to objects (e.g., supply sources).
 
 ## Creating an Entitlement
-
-When an entitlement is created, the endpoint returns a `entity_id` and `entity_type_id` used to identify that entitlement in future calls.
 
 **REQUEST:**
 
@@ -60,15 +58,15 @@ Include the following parameters as `application/json` form data:
 | ------ | ----------- | -------------- | :--------: |
 | `access_token` | Adama access token | String | yes |
 | `access_secret` | Adama access secret | String | yes |
-| `subject_id` | service name or id | Integer | yes |
-| `subject_type` | subject seeking access to resource | String | yes |
-| `object_id` | authorized resource | Integer | yes |
-| `object_type` | authorized resource | String | yes |
-| `permission_level` | specific access permission | String (max 50 characters) | yes |
+| `subject_id` | entity's id number | Integer | yes |
+| `subject_type` | type of entity | String | yes |
+| `object_id` | entity's id number | Integer | yes |
+| `object_type` | type of entity | String | yes |
+| `permission_level` | specific access permission | String | yes |
 
-Existing permission levels are: `read`, `edit`, `edit access`, `create`, `create access`, `delete`, `delete access`, `grant_entitlement`, `access to create an entitlement`, `revoke_entitlement`, `access to revoke an entitlement`, `list`
-
-https://github.com/MediaMath/entities/blob/master/entities.json
+Notes:
+* Existing permission levels are: `read`, `edit`, `edit access`, `create`, `create access`, `delete`, `delete access`, `grant_entitlement`, `access to create an entitlement`, `revoke_entitlement`, `access to revoke an entitlement`, `list`
+* Existing entity types can be found [here](https://github.com/MediaMath/entities/blob/master/entities.json).
 
 ---
 
@@ -149,14 +147,7 @@ HTTP Response: `200 OK`
 
     {
         "data": {
-            "policy_id": "a346db60-bcb6-4b5f-9a9c-0f94f16538c2",
-            "url": "http://api.mediamath.com/authorization/v1.0/policies/a346db60-bcb6-4b5f-9a9c-0f94f16538c2"
-            "name": "Affiperf Campaign Admin",
-            "description": "Admin access to Affiperf campaign logs",
-            "service": "changes",
-            "resources": ["ewr-t1db-x2-keryxp-4","ewr-t1db-x2-keryxp-5"],
-            "access": "allow",
-            "perms": ["consume","publish"]
+            "permission_level": ["consume","publish"]
         },
         "meta": {
             "status": "success"
