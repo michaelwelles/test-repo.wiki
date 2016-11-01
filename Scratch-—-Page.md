@@ -42,10 +42,11 @@ HTTP Response: `200 OK`
 
 
 ### Entitlements
-When given an `access_token` and `access_secret`, this route can validate the token and return the associated `entity_id`.
+The `/entitlement` route can be used to assign and retrieve entitlements for subjects (e.g., strategies) that are granted permissions to objects (e.g., supply sources).
 
-can define the entitlements between a subject and the objects
+## Creating an Entitlement
 
+When an entitlement is created, the endpoint returns a `entity_id` and `entity_type_id` used to identify that entitlement in future calls.
 
 **REQUEST:**
 
@@ -54,34 +55,50 @@ can define the entitlements between a subject and the objects
 **PARAMETERS:**
 
 Include the following parameters as `application/json` form data:
-**PARAMETERS:**
 
 | Field  | Description | Allowed Values | Required ? |
 | ------ | ----------- | -------------- | :--------: |
-| `access_token` | service name or id | String | yes |
-| `access_secret` | subject seeking access to resource | String | yes |
-| `service` | service name or id | String (max 255 characters) | yes |
-| `subject` | subject seeking access to resource | String (max 255 characters) | yes |
-| `resource` | authorized resource | String (max 255 characters) | yes |
-| `perm` | specific access permission | String (max 50 characters) | yes |
+| `access_token` | Adama access token | String | yes |
+| `access_secret` | Adama access secret | String | yes |
+| `subject_id` | service name or id | Integer | yes |
+| `subject_type` | subject seeking access to resource | String | yes |
+| `object_id` | authorized resource | Integer | yes |
+| `object_type` | authorized resource | String | yes |
+| `permission_level` | specific access permission | String (max 50 characters) | yes |
 
+Existing permission levels are: `read`, `edit`, `edit access`, `create`, `create access`, `delete`, `delete access`, `grant_entitlement`, `access to create an entitlement`, `revoke_entitlement`, `access to revoke an entitlement`, `list`
 
+https://github.com/MediaMath/entities/blob/master/entities.json
 
-INSERT INTO permission_level (common_name, permission_flag, description) VALUES ('read', 1, 'read access');
-INSERT INTO permission_level (common_name, permission_flag, description) VALUES ('edit', 2, 'edit access');
-INSERT INTO permission_level (common_name, permission_flag, description) VALUES ('create', 4, 'create access');
-INSERT INTO permission_level (common_name, permission_flag, description) VALUES ('delete', 8, 'delete access');
-INSERT INTO permission_level (common_name, permission_flag, description) VALUES ('grant_entitlement', 16, 'access to create an entitlement');
-INSERT INTO permission_level (common_name, permission_flag, description) VALUES ('revoke_entitlement', 32, 'access to revoke an entitlement');
-INSERT INTO permission_level (common_name, permission_flag, description) VALUES ('list', 64, 'An item can show up in a list');
+---
 
+**SAMPLE REQUEST:**
 
+JSON formatted (`Content-Type: application/json`) POST body parameters:
 
+    {
+        "name": "Affiperf Campaign Admin",
+        "description": "Admin access to Affiperf campaign logs",
+        "service": "changes",
+        "resources": ["ewr-t1db-x2-keryxp-4","ewr-t1db-x2-keryxp-5"],
+        "access": "allow",
+        "perms": ["consume","publish"]
+    }
 
+---
+**SAMPLE SUCCESS RESPONSE:**
 
-* `access_token`
-* `access_secret`
+HTTP Response: `201 Created`
 
+    {
+        "data": {
+            "policy_id": "a346db60-bcb6-4b5f-9a9c-0f94f16538c2",
+            "url": "http://api.mediamath.com/authorization/v1.0/policies/a346db60-bcb6-4b5f-9a9c-0f94f16538c2"
+        },
+        "meta": {
+            "status": "success"
+        }
+    }
 ---
 
 **SAMPLE SUCCESS RESPONSE:**
@@ -98,12 +115,6 @@ HTTP Response: `200 OK`
   }
 }
 ```
-
-
-
-
-
-
 
 **SAMPLE SUCCESS RESPONSE:**
 
@@ -124,7 +135,38 @@ HTTP Response: `200 OK`
 }
 ```
 
-**Note:** this route returns all the entities _**directly**_ associated with a user (i.e., existing as entries in the `user_organizations`, `user_agencies`, or `user_advertisers` database tables) as well as any entities _**indirectly**_ associated with that user (e.g., as the parent organization and agency of a directly-associated advertiser). 
+++++++
+
+## Retrieving an Entitlement
+
+**REQUEST:**
+
+     GET $API_BASE/entitlement?subject_id=:[subject_id]&subject_type_id=:[subject_type_id]&object_id=:[object_id]&object_type_id=:[object_type_id]
+
+**SAMPLE RESPONSE:**
+
+HTTP Response: `200 OK`
+
+    {
+        "data": {
+            "policy_id": "a346db60-bcb6-4b5f-9a9c-0f94f16538c2",
+            "url": "http://api.mediamath.com/authorization/v1.0/policies/a346db60-bcb6-4b5f-9a9c-0f94f16538c2"
+            "name": "Affiperf Campaign Admin",
+            "description": "Admin access to Affiperf campaign logs",
+            "service": "changes",
+            "resources": ["ewr-t1db-x2-keryxp-4","ewr-t1db-x2-keryxp-5"],
+            "access": "allow",
+            "perms": ["consume","publish"]
+        },
+        "meta": {
+            "status": "success"
+        }
+    }
+
+---
+
+
++++++
 
 
 
