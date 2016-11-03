@@ -4,9 +4,10 @@ The **Authorized Entities** API endpoint is a streamlined, fast, read-only versi
 
 Note: the endpoint doesn't return any flags/settings associated with the user (e.g., `edit_campaigns`) or with the associated organizations, agencies, or advertisers (e.g., `dmp_enabled`).
 
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
 ### Validating a Token
-When given an `access_token` and `access_secret`, this route can validate the token and return the associated `entity_id`.
+When given an `access_token` and `access_secret`, this route can validate the token and return the `entity_id` and `entity_id_type` associated with the token.
 
 **REQUEST:**
 
