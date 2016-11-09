@@ -6,7 +6,7 @@ Note: the endpoint doesn't return any flags/settings associated with the user (e
 
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
-### Validating a Token
+## Validating a Token
 When given an `access_token` and `access_secret`, this route can validate the token and return the `entity_id` and `entity_id_type` associated with the token.
 
 **REQUEST:**
@@ -28,13 +28,15 @@ HTTP Response: `200 OK`
 {
   "data": {
        "entity_id": "5",
-       "entity_type": "campaign"
+       "entity_type_id": "8"
   },
   "meta": {
       "status": "ok"
   }
 }
 ```
+
+Note: see [here](https://github.com/MediaMath/entities/blob/master/entities.json) for a list of `entity_type_id` values.
 
 
     m.Get("/entitlement", EntitlementGetHandler)
@@ -43,7 +45,7 @@ HTTP Response: `200 OK`
 
 
 ## Entitlements
-The `/entitlement` route can be used to assign and retrieve entitlements for subjects (e.g., strategies) that are granted specific permissions (e.g., read) to objects (e.g., supply sources).
+The `/entitlement` route can be used to assign and retrieve entitlements for subjects (e.g., user, strategies) that are granted specific permissions (e.g., read, create) to objects (e.g., supply sources, pixel bundle).
 
 ### Creating an Entitlement
 
