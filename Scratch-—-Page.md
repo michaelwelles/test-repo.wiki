@@ -6,7 +6,7 @@ Note: the endpoint doesn't return any flags/settings associated with the user (e
 
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
-## Validating a Token
+### Validating a Token
 When given an `access_token` and `access_secret`, this route can validate the token and return the `entity_id` and `entity_id_type` associated with the token.
 
 **REQUEST:**
@@ -71,7 +71,45 @@ Notes:
 * Existing permission levels are: `read`, `edit`, `edit access`, `create`, `create access`, `delete`, `delete access`, `grant_entitlement`, `access to create an entitlement`, `revoke_entitlement`, `access to revoke an entitlement`, and `list`
 * Existing entity types can be found [here](https://github.com/MediaMath/entities/blob/master/entities.json).
 
+
+### Retrieving an Entitlement
+Entitlements to a specific object can be retrieved for the adama_token owner, a subject, or an individual user using one of the requests below.
+
+**REQUEST:**
+
+     GET $API_BASE/entitlement?adama_token=:[adama_token]&object_id=:[object_id]&object_type=:[object_type]
+
+     GET $API_BASE/entitlement?subject_id=:[subject_id]&subject_type=:[subject_type]&object_id=:[object_id]&object_type=:[object_type]
+
+     GET $API_BASE/entitlement?user_id=:[user_id]&object_id=:[object_id]&object_type=:[object_type]
+
+**URL-ENCODED PARAMETERS (Required):**
+
+* `access_token` OR (`subject_id` AND`subject_type`) OR `user_id`
+* `object_id`
+* `object_type`
+
+**SAMPLE REQUEST:**
+
+     GET $API_BASE/entitlement?subject_id=17263&subject_type=user&object_id=13&object_type=app
+
+
+**SAMPLE RESPONSE:**
+
+HTTP Response: `200 OK`
+
+    {
+        "data": {
+            "permission_level": ["read","write"]
+        },
+        "meta": {
+            "status": "success"
+        }
+    }
+
 ---
+
+
 
 **SAMPLE REQUEST:**
 
@@ -106,44 +144,7 @@ HTTP Response: `200 Created`
     }
 ---
 
-### Retrieving an Entitlement
 
-**REQUEST:**
-
-     GET $API_BASE/entitlement?subject_id=:[subject_id]&subject_type_id=:[subject_type_id]&object_id=:[object_id]&object_type_id=:[object_type_id]
-
-**PARAMETERS:**
-
-Include the following parameters as `application/json` form data:
-
-| Field  | Description | Allowed Values | Required ? |
-| ------ | ----------- | -------------- | :--------: |
-| `access_token` | Adama access token | String | yes |
-| `access_secret` | Adama access secret | String | yes |
-| `subject_id` | entity's id number | Integer | yes |
-| `subject_type` | type of entity | String | yes |
-| `object_id` | entity's id number | Integer | yes |
-| `object_type` | type of entity | String | yes |
-
-**SAMPLE REQUEST:**
-
-     GET $API_BASE/authorization/v1.0/authorized?service=changes&subject=62832&resource=2d9011ed-202b-4b55-a468-58253fe8ae6a&perm=read
-
-
-**SAMPLE RESPONSE:**
-
-HTTP Response: `200 OK`
-
-    {
-        "data": {
-            "permission_level": ["read","write"]
-        },
-        "meta": {
-            "status": "success"
-        }
-    }
-
----
 
 
 +++++
