@@ -33,12 +33,6 @@ HTTP Response: `200 OK`
 
 Note: see [here](https://github.com/MediaMath/entities/blob/master/entities.json) for a list of `entity_type_id` values.
 
-
-    m.Get("/entitlement", EntitlementGetHandler)
-    m.Delete("/entitlement", EntitlementDeleteHandler) //GET params, not POST body payload.
-    m.Post("/entitlement", EntitlementPostHandler)
-
-
 ## Entitlements
 The `/entitlement` route can be used to assign and retrieve entitlements for subjects (e.g., user, strategies) that are granted specific permissions (e.g., read, create) to objects (e.g., supply sources, pixel bundle).
 
@@ -74,10 +68,10 @@ Entitlements to a specific object can be retrieved for the adama_token owner, a 
 
      GET $API_BASE/entitlement?adama_token=:[adama_token]&object_id=:[object_id]&object_type=:[object_type]
 
-
+ 
      GET $API_BASE/entitlement?subject_id=:[subject_id]&subject_type=:[subject_type]&object_id=:[object_id]&object_type=:[object_type]
 
-
+ 
      GET $API_BASE/entitlement?user_id=:[user_id]&object_id=:[object_id]&object_type=:[object_type]
 
 **URL-ENCODED PARAMETERS (Required):**
@@ -100,8 +94,6 @@ HTTP Response: `200 OK`
     }
 
 ---
-
-
 
 **SAMPLE REQUEST:**
 
