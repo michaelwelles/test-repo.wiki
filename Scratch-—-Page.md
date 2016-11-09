@@ -7,7 +7,7 @@ Note: the endpoint doesn't return any flags/settings associated with the user (e
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
 ### Validating a Token
-When given an `access_token` and `access_secret`, this route can validate the token and return the `entity_id` and `entity_id_type` associated with the token.
+When given an `access_token` and `access_secret`, this route can validate the token and return the `entity_id` and `entity_type_id` associated with the token.
 
 **REQUEST:**
 
@@ -26,13 +26,8 @@ Include the following parameters as `application/json` form data:
 HTTP Response: `200 OK`
 ```
 {
-  "data": {
-       "entity_id": "5",
-       "entity_type_id": "8"
-  },
-  "meta": {
-      "status": "ok"
-  }
+  "entity_id": "5",
+  "entity_type_id": "8"
 }
 ```
 
@@ -79,7 +74,9 @@ Entitlements to a specific object can be retrieved for the adama_token owner, a 
 
      GET $API_BASE/entitlement?adama_token=:[adama_token]&object_id=:[object_id]&object_type=:[object_type]
 
+
      GET $API_BASE/entitlement?subject_id=:[subject_id]&subject_type=:[subject_type]&object_id=:[object_id]&object_type=:[object_type]
+
 
      GET $API_BASE/entitlement?user_id=:[user_id]&object_id=:[object_id]&object_type=:[object_type]
 
@@ -99,12 +96,7 @@ Entitlements to a specific object can be retrieved for the adama_token owner, a 
 HTTP Response: `200 OK`
 
     {
-        "data": {
-            "permission_level": ["read","write"]
-        },
-        "meta": {
-            "status": "success"
-        }
+        "permission_flags": ["read","write"]
     }
 
 ---
