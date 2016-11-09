@@ -1,10 +1,4 @@
-The **Authorized Entities** API endpoint is a streamlined, fast, read-only version of the existing `/permissions` API route. It can return:
-* a list of all the organizations, agencies, and advertisers to which a specific `user_id` has a direct or indirect association, as well as that user's `type`, `role`, and `scope`
-* a list of all users directly associated with a specific entity
-
-Note: the endpoint doesn't return any flags/settings associated with the user (e.g., `edit_campaigns`) or with the associated organizations, agencies, or advertisers (e.g., `dmp_enabled`).
-
-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+[jump](#retrieving-an-entitlement)
 
 ### Validating a Token
 When given an `access_token` and `access_secret`, this route can validate the token and return the `entity_id` and `entity_type_id` associated with the token.
