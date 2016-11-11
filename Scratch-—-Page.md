@@ -25,12 +25,15 @@ HTTP Response: `200 OK`
 }
 ```
 
-Note: see [here](https://github.com/MediaMath/entities/blob/master/entities.json) for a list of `entity_type_id` values.
+Notes:
+* see [here](https://github.com/MediaMath/entities/blob/master/entities.json) for a list of `entity_type_id` values.
+* to get set up with an access token/secret, contact the Adama/Auth Squad.
 
 ## Entitlements
 The `/entitlement` route can be used to assign and retrieve entitlements for subjects (e.g., user, strategies) that are granted specific permissions (e.g., read, create) to objects (e.g., supply sources, pixel bundle).
 
 ### Creating an Entitlement
+
 
 **REQUEST:**
 
@@ -38,7 +41,7 @@ The `/entitlement` route can be used to assign and retrieve entitlements for sub
 
 **PARAMETERS:**
 
-Include the following parameters as `application/json` form data:
+Include the following parameters as `URL-Encoded` form data:
 
 | Field  | Description | Allowed Values | Required ? |
 | ------ | ----------- | -------------- | :--------: |
@@ -50,9 +53,23 @@ Include the following parameters as `application/json` form data:
 | `object_type` | type of entity | String | yes |
 | `permission_level` | specific access permission | String | yes |
 
+---
+
+**SUCCESS RESPONSE:**
+
+HTTP Response: `200 OK`
+```
+{
+  "success": true
+}
+```
+
 Notes:
+* The entity associated with the access token/secret must have the appropriate `grant_entitlement` permission for the `object_id` in order to grant an entitlement to it.
 * Existing permission levels are: `read`, `edit`, `edit access`, `create`, `create access`, `delete`, `delete access`, `grant_entitlement`, `access to create an entitlement`, `revoke_entitlement`, `access to revoke an entitlement`, and `list`
+* To set a number of permission levels (e.g., read, edit, delete) for a single subject/object pair, a separate call for each level is required.
 * Existing entity types can be found [here](https://github.com/MediaMath/entities/blob/master/entities.json).
+* The owner of this entitlement is set to the entity associated with the access token/secret.
 
 
 ### Retrieving an Entitlement
