@@ -9,7 +9,7 @@ When given an `access_token` and `access_secret`, this route can validate the to
 
 **PARAMETERS:**
 
-Include the following parameters as `application/json` form data:
+Include the following parameters as `URL-Encoded` form data:
 * `access_token`
 * `access_secret`
 
@@ -20,8 +20,8 @@ Include the following parameters as `application/json` form data:
 HTTP Response: `200 OK`
 ```
 {
-  "entity_id": "5",
-  "entity_type_id": "8"
+  "entity_id": "13718",
+  "entity_type_id": "1"
 }
 ```
 
