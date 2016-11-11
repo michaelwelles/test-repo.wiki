@@ -73,7 +73,7 @@ Notes:
 
 
 ### Retrieving an Entitlement
-Entitlements to a specific object can be retrieved for the adama_token owner, a subject, or an individual user using one of the requests below.
+Entitlements to a specific object can be retrieved for the adama_token owner, a subject, or an individual user using one of the requests below.  WORKS ONLY FOR USERS
 
 **REQUESTS:**
 
@@ -115,9 +115,12 @@ HTTP Response: `200 OK`
 
 **URL-ENCODED PARAMETERS (Required):**
 
-* `access_token` OR (`subject_id` AND`subject_type`) OR `user_id`
+* `access_token`
+* access_secret
 * `object_id`
 * `object_type`
+
+ OR (`subject_id` AND`subject_type`) OR `user_id`    // optional
 
 **SAMPLE REQUEST:**
 
