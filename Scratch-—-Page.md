@@ -52,8 +52,6 @@ Include the following parameters as `URL-Encoded` form data:
 | `object_type` | type of entity | String | yes |
 | `permission_level` | specific access permission | String | yes |
 
----
-
 **SUCCESS RESPONSE:**
 
 HTTP Response: `200 OK`
@@ -65,11 +63,12 @@ HTTP Response: `200 OK`
 
 Notes:
 * The entity associated with the access token/secret must have the appropriate `grant_entitlement` permission for the `object_id` in order to grant an entitlement to it.
-* Existing permission levels are: `read`, `edit`, `edit access`, `create`, `create access`, `delete`, `delete access`, `grant_entitlement`, `access to create an entitlement`, `revoke_entitlement`, `access to revoke an entitlement`, and `list`
+* Existing permission levels are: `read`, `edit`, `create`, `delete`, `grant_entitlement`, `revoke_entitlement`, and `list`
 * To set a number of permission levels (e.g., read, edit, delete) for a single subject/object pair, a separate call for each level is required.
 * Existing entity types can be found [here](https://github.com/MediaMath/entities/blob/master/entities.json).
 * The owner of this entitlement is set to the entity associated with the access token/secret.
 
+---
 
 ### Retrieving an Entitlement
 Entitlements to a specific object can be retrieved for the adama_token owner, a subject, or an individual user using one of the requests below.
