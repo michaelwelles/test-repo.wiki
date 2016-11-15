@@ -34,7 +34,6 @@ The `/entitlement` route can be used to assign and retrieve entitlements for sub
 
 ### Creating an Entitlement
 
-
 **REQUEST:**
 
     POST $API_BASE/entitlement
@@ -73,7 +72,7 @@ Notes:
 
 
 ### Retrieving an Entitlement
-Entitlements to a specific object can be retrieved for the adama_token owner, a subject, or an individual user using one of the requests below.  WORKS ONLY FOR USERS
+Entitlements to a specific object can be retrieved for the adama_token owner, a subject, or an individual user using one of the requests below.
 
 **REQUESTS:**
 
@@ -85,13 +84,17 @@ Entitlements to a specific object can be retrieved for the adama_token owner, a 
 
 **URL-ENCODED PARAMETERS (Required):**
 
-* `access_token` OR (`subject_id` AND`subject_type`) OR `user_id`
+* `adama_token` OR (`subject_id` AND `subject_type`) OR `user_id`
 * `object_id`
 * `object_type`
 
 **SAMPLE REQUEST:**
 
+     GET $API_BASE/entitlement?adama_token=cf27aa9ee8c61838723197e4e73570a89de1aa6d&subject_type=user&object_id=13&object_type=app
+
      GET $API_BASE/entitlement?subject_id=17263&subject_type=user&object_id=13&object_type=app
+
+     GET $API_BASE/entitlement?user_id=26171user&object_id=15827&object_type=pixel_bundle
 
 **SAMPLE RESPONSE:**
 
@@ -122,6 +125,15 @@ HTTP Response: `200 OK`
 **SAMPLE REQUEST:**
 
      DELETE $API_BASE/entitlement?&access_token=J516hPdL92mxr74&&access_secret=FEMFlx5aOuGtbvi8cnEV&object_id=13&object_type=app&subject_id=7263&subject_type=user&&permission_level=read
+
+**SUCCESS RESPONSE:**
+
+HTTP Response: `200 OK`
+```
+{
+  "success": true
+}
+```
 
 ---
 
