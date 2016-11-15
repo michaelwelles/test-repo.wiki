@@ -136,41 +136,11 @@ HTTP Response: `200 OK`
 
 ---
 
-## xxxxxxx Authorized xxxxxxx
-
-The Authorization Service's `/authorized` endpoint returns `true` if a subject (e.g., a user) has a specific permission for a resource managed by a service.
-
-     GET $API_BASE/authorization/v1.0/authorized?service=[service_id]&subject=[subject_id]&resource=[resource_id]&perm=[perm]
-
-**PARAMETERS:**
-
-| Field  | Description | Allowed Values | Required ? |
-| ------ | ----------- | -------------- | :--------: |
-| `service` | service name or id | String (max 255 characters) | yes |
-| `subject` | subject seeking access to resource | String (max 255 characters) | yes |
-| `resource` | authorized resource | String (max 255 characters) | yes |
-| `perm` | specific access permission | String (max 50 characters) | yes |
-
-
-**SAMPLE REQUEST:**
-
-     GET $API_BASE/authorization/v1.0/authorized?service=changes&subject=62832&resource=2d9011ed-202b-4b55-a468-58253fe8ae6a&perm=read
-
-**SAMPLE SUCCESS RESPONSE:**
-
-HTTP Response: `200 OK`
-
-    {
-        "authorized": true
-    }
-
-----
-
 ## Authorized Entities
 The **Authorized Entities** API endpoint is a streamlined, fast, read-only version of the existing `/permissions` API route. It can return:
 * a list of all the organizations, agencies, and advertisers to which a specific `user_id` has a direct or indirect association, as well as that user's `type`, `role`, and `scope`
 * a list of all users directly associated with a specific entity (i.e., organization, agency, or advertiser)
-* for GLOBAL users, a list of all entities (unlike the `/permissions` route which just returns an empty response) 
+* for GLOBAL users, a list of all organizations, agencies, and advertisers (unlike the `/permissions` route which just returns an empty response) 
 
 Note: the endpoint doesn't return any flags/settings associated with the user (e.g., `edit_campaigns`) or with the associated organizations, agencies, or advertisers (e.g., `dmp_enabled`).
 
@@ -211,7 +181,7 @@ HTTP Response: `200 OK`
 }
 ```
 
-**Note:** this route returns all the entities _**directly**_ associated with a user (i.e., existing as entries in the `user_organizations`, `user_agencies`, or `user_advertisers` database tables) as well as any entities _**indirectly**_ associated with that user (e.g., as the parent organization and agency of a directly-associated advertiser). 
+**Note:** this route returns all the entities _**directly**_ associated with a user (i.e., existing as entries in the `user_organizations`, `user_agencies`, or `user_advertisers` database tables) as well as any entities _**indirectly**_ associated with that user (e.g., a parent agency of a directly-associated advertiser). 
 
 ---
 
@@ -249,3 +219,35 @@ HTTP Response: `200 OK`
   }
 }
 ```
+
+---
+
+## xxxxxxx Authorized xxxxxxx
+
+The Authorization Service's `/authorized` endpoint returns `true` if a subject (e.g., a user) has a specific permission for a resource managed by a service.
+
+     GET $API_BASE/authorization/v1.0/authorized?service=[service_id]&subject=[subject_id]&resource=[resource_id]&perm=[perm]
+
+**PARAMETERS:**
+
+| Field  | Description | Allowed Values | Required ? |
+| ------ | ----------- | -------------- | :--------: |
+| `service` | service name or id | String (max 255 characters) | yes |
+| `subject` | subject seeking access to resource | String (max 255 characters) | yes |
+| `resource` | authorized resource | String (max 255 characters) | yes |
+| `perm` | specific access permission | String (max 50 characters) | yes |
+
+
+**SAMPLE REQUEST:**
+
+     GET $API_BASE/authorization/v1.0/authorized?service=changes&subject=62832&resource=2d9011ed-202b-4b55-a468-58253fe8ae6a&perm=read
+
+**SAMPLE SUCCESS RESPONSE:**
+
+HTTP Response: `200 OK`
+
+    {
+        "authorized": true
+    }
+
+----
