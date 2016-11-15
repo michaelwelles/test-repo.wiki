@@ -107,24 +107,22 @@ HTTP Response: `200 OK`
 
 **REQUESTS:**
 
-     DELETE $API_BASE/entitlement?adama_token=:[adama_token]&object_id=:[object_id]&object_type=:[object_type]
-
-     DELETE $API_BASE/entitlement?subject_id=:[subject_id]&subject_type=:[subject_type]&object_id=:[object_id]&object_type=:[object_type]
-
-     DELETE $API_BASE/entitlement?user_id=:[user_id]&object_id=:[object_id]&object_type=:[object_type]
+     DELETE $API_BASE/entitlement?access_token=:[access_token]&access_secret=:[access_secret]&object_id=:[object_id]&object_type=:[object_type]&subject_id=:[subject_id]&subject_type=:[subject_type]&permission_level=:[permission_level]
 
 **URL-ENCODED PARAMETERS (Required):**
 
 * `access_token`
-* access_secret
+* `access_secret`
 * `object_id`
 * `object_type`
-
- OR (`subject_id` AND`subject_type`) OR `user_id`    // optional
+* `subject_id`
+* `subject_type`
+* `permission_level`
 
 **SAMPLE REQUEST:**
 
-     DELETE $API_BASE/entitlement?subject_id=17263&subject_type=user&object_id=13&object_type=app
+     DELETE $API_BASE/entitlement?&access_token=J516hPdL92mxr74&&access_secret=FEMFlx5aOuGtbvi8cnEV&object_id=13&object_type=app&subject_id=7263&subject_type=user&&permission_level=read
+
 ---
 
 ## xxxxxxx Authorized xxxxxxx
