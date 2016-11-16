@@ -1,33 +1,6 @@
 [jump](#retrieving-an-entitlement)
 
-### Validating a Token
-When given an `access_token` and `access_secret`, this route can validate the token and return the `entity_id` and `entity_type_id` associated with the token.
-
-**REQUEST:**
-
-    POST $API_BASE/ident
-
-**PARAMETERS:**
-
-Include the following parameters as `URL-Encoded` form data:
-* `access_token`
-* `access_secret`
-
----
-
-**SAMPLE SUCCESS RESPONSE:**
-
-HTTP Response: `200 OK`
-```
-{
-  "entity_id": "13718",
-  "entity_type_id": "1"
-}
-```
-
-Notes:
-* see [here](https://github.com/MediaMath/entities/blob/master/entities.json) for a list of `entity_type_id` values.
-* to get set up with an access token/secret, contact the Adama/Auth Squad.
+Overview of Auth.go. 
 
 ## Entitlements
 The `/entitlement` route can be used to assign and retrieve entitlements for subjects (e.g., user, strategies) that are granted specific permissions (e.g., read, create) to objects (e.g., supply sources, pixel bundle).
@@ -44,8 +17,8 @@ Include the following parameters as `URL-Encoded` form data:
 
 | Field  | Description | Allowed Values | Required ? |
 | ------ | ----------- | -------------- | :--------: |
-| `access_token` | Adama access token | String | yes |
-| `access_secret` | Adama access secret | String | yes |
+| `access_token` | access token | String | yes |
+| `access_secret` | access secret | String | yes |
 | `subject_id` | entity's id number | Integer | yes |
 | `subject_type` | type of entity | String | yes |
 | `object_id` | entity's id number | Integer | yes |
@@ -67,6 +40,7 @@ Notes:
 * To set a number of permission levels (e.g., read, edit, delete) for a single subject/object pair, a separate call for each level is required.
 * Existing entity types can be found [here](https://github.com/MediaMath/entities/blob/master/entities.json).
 * The owner of this entitlement is set to the entity associated with the access token/secret.
+* To get set up with an access token/secret, contact the Adama/Auth Squad.
 
 ---
 
@@ -133,13 +107,41 @@ HTTP Response: `200 OK`
   "success": true
 }
 ```
+---
+
+### Entitlements Access Token Validation
+
+## Validating a Token
+When given an entitlements `access_token` and `access_secret`, this route can validate the token and return the `entity_id` and `entity_type_id` associated with the token.
+
+**REQUEST:**
+
+    POST $API_BASE/ident
+
+**PARAMETERS:**
+
+Include the following parameters as `URL-Encoded` form data:
+* `access_token`
+* `access_secret`
+
+---
+
+**SAMPLE SUCCESS RESPONSE:**
+
+HTTP Response: `200 OK`
+```
+{
+  "entity_id": "13718",
+  "entity_type_id": "1"
+}
+```
 
 ---
 
 ## Authorized Entities
 The **Authorized Entities** API endpoint is a streamlined, fast, read-only version of the existing `/permissions` API route. It can return:
-* a list of all the organizations, agencies, and advertisers to which a specific `user_id` has a direct or indirect association, as well as that user's `type`, `role`, and `scope`
-* a list of all users directly associated with a specific entity (i.e., organization, agency, or advertiser)
+* a list of all the organizations, agencies, and advertisers to which a specific `user_id` has an association, as well as that user's `type`, `role`, and `scope`
+* a list of all users _**directly**_ associated with a specific entity (i.e., organization, agency, or advertiser)
 * for GLOBAL users, a list of all organizations, agencies, and advertisers (unlike the `/permissions` route which just returns an empty response) 
 
 Note: the endpoint doesn't return any flags/settings associated with the user (e.g., `edit_campaigns`) or with the associated organizations, agencies, or advertisers (e.g., `dmp_enabled`).
