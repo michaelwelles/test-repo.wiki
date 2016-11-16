@@ -1,8 +1,10 @@
-The Authorization Service, a.k.a. Auth.go, is a standalone, MediaMath-internal microservice for providing various authorization/permissions/entitlements data for internal MediaMath clients. In addition to returning existing Adama user permissions, the Authorization Service can be used to define and manage custom entitlements and policy-based authorization rules.
+The **Authorization Service**, a.k.a. Auth.go, is a standalone, MediaMath-internal microservice for providing various authorization/permissions/entitlements data. In addition to returning existing Adama user permissions, the Authorization Service can be used to define and manage custom entitlements and policy-based authorization rules.
 
-[Authorized Entities](#authorized-entities)
-[Entitlements](#entitlements)
-[Entitlements Access Token Validation](#entitlements-access-token-validation)
+### Documentation:
+* [Authorization Service Setup](https://github.com/MediaMath/auth.go/blob/master/README.md)
+* [Authorized Entities](#authorized-entities) - Adama user permissions for organizations, agencies, and advertisers
+* [Entitlements](#entitlements) - custom entitlements to Adama entities
+* [Policy-Based Authorization](https://github.com/MediaMath/auth.go/wiki/Authorization-Service-%E2%80%94-Documentation) - policy- and role-based authorization model for non-Adama entities
 
 ---
 
@@ -198,9 +200,7 @@ HTTP Response: `200 OK`
 ```
 ---
 
-## Entitlements Access Token Validation
-
-### Validating a Token
+### Validating a Entitlements Access Token
 When given an entitlements `access_token` and `access_secret`, this route can validate the token and return the `entity_id` and `entity_type_id` associated with the token.
 
 **REQUEST:**
@@ -224,36 +224,3 @@ HTTP Response: `200 OK`
   "entity_type_id": "1"
 }
 ```
-
-
----
-
-## xxxxxxx Authorized xxxxxxx
-
-The Authorization Service's `/authorized` endpoint returns `true` if a subject (e.g., a user) has a specific permission for a resource managed by a service.
-
-     GET $API_BASE/authorization/v1.0/authorized?service=[service_id]&subject=[subject_id]&resource=[resource_id]&perm=[perm]
-
-**PARAMETERS:**
-
-| Field  | Description | Allowed Values | Required ? |
-| ------ | ----------- | -------------- | :--------: |
-| `service` | service name or id | String (max 255 characters) | yes |
-| `subject` | subject seeking access to resource | String (max 255 characters) | yes |
-| `resource` | authorized resource | String (max 255 characters) | yes |
-| `perm` | specific access permission | String (max 50 characters) | yes |
-
-
-**SAMPLE REQUEST:**
-
-     GET $API_BASE/authorization/v1.0/authorized?service=changes&subject=62832&resource=2d9011ed-202b-4b55-a468-58253fe8ae6a&perm=read
-
-**SAMPLE SUCCESS RESPONSE:**
-
-HTTP Response: `200 OK`
-
-    {
-        "authorized": true
-    }
-
-----
