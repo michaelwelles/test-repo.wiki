@@ -4,7 +4,7 @@ The **Authorization Service**, a.k.a. Auth.go, is a standalone, MediaMath-intern
 * [Authorization Service Setup](https://github.com/MediaMath/auth.go/blob/master/README.md)
 * [Authorized Entities](#authorized-entities) - Adama user permissions for organizations, agencies, and advertisers
 * [Entitlements](#entitlements) - custom entitlements to Adama entities
-* [Policy-Based Authorization](https://github.com/MediaMath/auth.go/wiki/Authorization-Service-%E2%80%94-Documentation) - policy- and role-based authorization model for non-Adama entities
+* [Policy-Based Authorization](https://github.com/MediaMath/auth.go/wiki/Authorization-Service--%E2%80%94--Policy-Based-Authorization) - policy- and role-based authorization model for non-Adama entities
 
 ---
 
