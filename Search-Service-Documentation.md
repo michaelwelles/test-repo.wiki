@@ -6,21 +6,10 @@ The Search Service enables complex, full-text search across MediaMath data and i
 
 To enable search across specific T1 data fields, that data needs to be published to one or more Changes topics and the Search Indexer needs to be configured to consume those topics and pass the appropriate data to Elasticsearch. Once in Elasticsearch, developers can make sophisticated queries using the Elasticsearch APIs.
 
-* Search Pr
-
-Elasticsearch is a highly scalable open-source full-text search and analytics engine. It allows you to store, search, and analyze big volumes of data quickly and in near real time. It is generally used as the underlying engine/technology that powers applications that have complex search features and requirements.
-
-
-
-There are two basic ways to run searches: one is by sending search parameters through the REST request URI and the other by sending them through the REST request body. The request body method allows you to be more expressive and also to define your searches in a more readable JSON format. 
-
-Questions for kevin
-
-Cluster, nodes, shards
-
-Replication - back up ?
-
+There are two basic ways to run searches: one is by sending search parameters through the REST request URI and the other is by sending them through the REST request body. The request body method allows you to be more expressive and also to define your searches in a more readable JSON format.
 
 http://search.aws.infra.mediamath.com:9200/adama/_search
+
+http://search-engine.aws.infra.mediamath.com:9200/adamaone/creative/_search
 
 
