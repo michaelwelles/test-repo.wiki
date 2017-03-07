@@ -8,8 +8,12 @@ To enable search across specific T1 data fields, that data needs to be published
 
 There are two basic ways to run searches: one is by sending search parameters through the REST request URI and the other is by sending them through the REST request body. The request body method allows you to be more expressive and also to define your searches in a more readable JSON format.
 
-http://search.aws.infra.mediamath.com:9200/adama/_search
+Documentation on structuring Elasticsearch queries can be found in the [Elasticsearch documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search.html).
 
-http://search-engine.aws.infra.mediamath.com:9200/adamaone/creative/_search
+**Examples:**
+
+The following examples work with the Components Creative search, accessible through http://search-engine.aws.infra.mediamath.com:9200/adamaone/creative/_search, using VPN.
+
+[ Examples to come ]
 
 
