@@ -1,0 +1,239 @@
+| Technical Goal | Estimated Start | Estimated Delivery | Delivered |
+| ------------- |:-------------:|:-----:|:-----:|
+| **Auth.go** - Authorized Entities - V1 | Q1 | Q1 | Q1 |
+| **Auth.go** - Authorized Entities - New Features | Q2 | Q2 | Q2 |
+| | | | |
+| **Authorization Service** - Development | Q1 | Q2 | Q2 |
+| **Authorization Service** - Mashery API/Secret Caching | Q2 | Q2 | |
+| **Authorization Service** - Globally Distributed | Q2 | Q2 | |
+| | | | |
+| **OAuth 2.0 Service** - Server/Server Flow | Q1 | Q1 | Q1 |
+| **OAuth 2.0 Service** - Signed Access Token Keys | Q1 | Q1 | Q1 |
+| **OAuth 2.0 Service** - User Service Integration | Q1 | Q1 | Q1 |
+| **OAuth 2.0 Service** - Scoping | Q2 | Q2 | Q2 |
+| | | | |
+| **User Service** - SAML/Auth0 Integration | Q1 | Q1 | Q1 |
+| **User Service** - Adama Integration (/login route) | Q1 | Q3 | |
+| | | | |
+| **Nataero** - Fully Functioning in QA | Q1 | Q1 | Q1 |
+| **Nataero** - Authorization Service Integration | Q1 | Q2 | |
+| **Nataero** - Deployed to Production | Q2 | Q2 | |
+| | | | |
+| **Strand Login Module** - (SAML + OAuth2) | Q1 | Q3 | |
+
+
+### Table of Contents
+
+- [Auth.go](#authgo)
+- [Authorization Service](#authorization-service)
+- [OAuth 2.0 Service](#oauth-20-service-aka-janus)
+- [User Service](#user-service)
+- [Nataero](#nataero)
+- [Adama JSON Interface](#adama-json-interface)
+- [System Improvements](#system-improvements) 
+- [Skunk Works](#skunk-works)
+
+<hr>
+
+##### Auth.go
+
+Our entitlements service.
+
+###### Product Roadmap Alignment
+
+* [PRODUCT-160][PRODUCT-160]: Expanded Authentication and Authorization Capabilities - Parent Ticket  
+Assignee: Michael Welles
+* [PRODUCT-183](https://issues.mediamath.com/browse/PRODUCT-183): Legacy Authentication & Authorization Improvements - Parent Ticket  
+Assignee: Michael Welles
+
+###### JIRA Epics
+
+* [INFRA-513][INFRA-513]: Auth.go  
+Assignee: Wil Schobeiri
+
+###### Feature Set
+
+Authorized Entities V1:
+* A streamlined, fast, read-only version of the existing `/permissions` API route
+* Returns a list of all the organizations, agencies, and advertisers to which a specific user is associated
+
+Authorized Entities New Features:
+* returns user's type, role, and scope
+* adds filtering
+* returns all users associated with a specific organization, agency, or advertiser
+
+###### Adoption Goals
+
+* Rolled out to internal teams that could use the performance benefit
+
+###### References
+
+* https://github.com/MediaMath/auth.go/wiki/Authorized-Entities
+<hr>
+
+##### Authorization Service
+
+We are building a new Policy-Based Authorization service that will allow developers to set up their own authorization model by creating policies and roles that define a user's authorization relationship to service resources.
+
+###### Product Roadmap Alignment
+
+* [PRODUCT-160][PRODUCT-160]: Expanded Authentication and Authorization Capabilities - Parent Ticket  
+Assignee: Michael Welles
+
+###### JIRA Epics
+
+* [INFRA-1010][INFRA-1010]: New Policy-Based Authorization Service  
+Assignee: Michael Welles
+
+###### Feature Set
+
+* Policies define a set of permissions for a service's resources
+* Context Roles are collections of policies
+* Users can be assigned roles that define their level of authorization for specific resources
+* Service includes API calls for creating policies, roles, groups, and user assignments and for querying policy information
+
+###### Adoption Goals
+
+* The OAuth 2.0 Service would use this to support scoping
+* Adama (single route somewhere) could use this
+* Mashery key/secret validation, this may be just be for client/secret OAuth token
+
+###### References
+
+* http://www.cs.utexas.edu/~wcook/Drafts/2003/PolicyBasedAuth2003.pdf
+* https://github.com/ory-am/ladon
+* http://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html
+* https://github.com/MediaMath/auth.go/wiki/Authorization-Service-Documentation
+<hr>
+
+##### OAuth 2.0 Service (a.k.a. Janus)
+
+Continue to refine and improve the service.
+
+###### Product Roadmap Alignment
+
+* [PRODUCT-162][PRODUCT-162]: Third Party Authorizations (OAuth 2.0) via API  
+Assignee: Kathryn Chen
+* [PRODUCT-160][PRODUCT-160]: Expanded Authentication and Authorization Capabilities - Parent Ticket  
+Assignee: Michael Welles
+
+###### JIRA Epic
+
+* [INFRA-501][INFRA-501]: OAuth Build Out  
+Assignee: Wil Schobeiri
+
+###### Feature Set
+
+* Add scoping via the Authorization Service
+* Improve front-end interactions, i.e., allow session tokens
+* Add third-party application management for users
+
+###### References
+
+* https://api.slack.com/docs/oauth-scopes
+
+<hr>
+
+##### User Service
+
+The user service supports authentication, token generation, and basic user management.
+
+###### Product Roadmap Alignment
+
+* [PRODUCT-182][PRODUCT-182]: Identity Federation for Enterprise Client SSO  
+Assignee: Michael Welles
+
+###### JIRA Epic
+
+* [INFRA-874][INFRA-874]: SAML 2.0 
+Assignee: Michael Welles
+* [INFRA-501][INFRA-501]: OAuth Build Out  
+Assignee: Wil Schobeiri
+
+###### Feature Set
+
+* SAML2 Support with Auth0
+* User Authentication
+* Basic user management
+
+###### Adoption Goals
+
+* /login route in Adama will use this service
+* OAuth2 is using
+* SAML2 Authentication will be supported
+* Non-Adama services will use the user service instead of Adama to authenticate users/validate session cookies
+
+<hr>
+
+##### Nataero
+
+Nataero is a fast query service. A lightweight, high-speed, read-only version of Adama.
+
+###### Product Roadmap Alignment
+
+* [PRODUCT-252][PRODUCT-252]: Entity Aggregation and Query Service  
+Assignee: Roland Crosby
+
+###### JIRA Epic
+
+* [INFRA-822](https://issues.mediamath.com/browse/INFRA-822): New Entity Query Functionality  
+Assignee: Roland Crosby
+
+###### Feature Set
+
+* Support expressive query documents
+* Provide metadata for discoverability of queryable objects and properties
+* Eventually, integrate with an entity aggregation service (like Falcor, Relay/GraphQL, etc.) to allow users to query and join entities across MediaMath APIs/services
+
+###### Adoption Goals
+
+* Deployed to production
+* Integrated with user/authorization services
+
+<hr>
+
+##### Adama JSON Interface
+
+Our squad developed the JSON output layer in Adama. We will continue to support this component and fix defects as needed.
+
+###### Product Roadmap Alignment
+
+* [PRODUCT-152][PRODUCT-152]: JSON API Support in v2 of Execution & Management APIs (Adama)  
+Assignee: Roland Crosby
+
+###### Adoption Goals
+
+* Consumed by T1 SDKs provided by Developer Relations
+* In the distant future, deprecate Adama XML output in favor of JSON
+
+<hr>
+
+##### System Improvements
+
+* Finish the SLA for authorization, OAuth 2.0, and user service
+* Create a lighter weight user_permissions stored procedure
+* Put back a memcache caching layer in front of the get_user_permissions_by stored procedure
+* Use DBIx::Connector for connection caching
+* Dockerize/or strategize hybrid data center/aws env for services.
+* Enable all services to be deployed via Terraform and be hitless
+* Every service will be 100% continuously deployed.
+
+<hr>
+
+##### Skunk Works
+
+This is a list of ideas and services that are just initial thoughts an improvements
+
+* Authorization Proxy Service
+* JWT Token Generation
+* Open source Postgres OSIN driver
+
+[PRODUCT-152]: https://issues.mediamath.com/browse/PRODUCT-152
+[PRODUCT-160]: https://issues.mediamath.com/browse/PRODUCT-160
+[PRODUCT-162]: https://issues.mediamath.com/browse/PRODUCT-162
+[PRODUCT-182]: https://issues.mediamath.com/browse/PRODUCT-182
+[PRODUCT-252]: https://issues.mediamath.com/browse/PRODUCT-252
+[INFRA-501]: https://issues.mediamath.com/browse/INFRA-501
+[INFRA-513]: https://issues.mediamath.com/browse/INFRA-513
+[INFRA-874]: https://issues.mediamath.com/browse/INFRA-874
+[INFRA-1010]: https://issues.mediamath.com/browse/INFRA-1010
